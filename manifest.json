@@ -1,0 +1,19 @@
+{
+  "name": "Exercícios",
+  "short_name": "Exercícios",
+  "description": "Guia Completo de Exercícios",
+  "lang": "pt-BR",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#12081f",
+  "theme_color": "#12081f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
