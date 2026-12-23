@@ -41,6 +41,7 @@ footer{background:var(--verde);color:var(--creme);padding:34px 22px 44px}
 footer h2{font-size:28px;margin-bottom:12px}
 footer h2 span{color:#d9b45b}
 footer p{font-size:18px;line-height:1.5}
+#visitas{margin-top:16px;font-size:17px;color:#d9b45b;font-weight:bold;letter-spacing:.5px}
 </style>
 </head>
 <body>
@@ -58,6 +59,7 @@ footer p{font-size:18px;line-height:1.5}
 <footer><div class="wrap">
 <h2>Achei Promo · <span>@acheipromoxi</span></h2>
 <p>Preços conferidos nas datas indicadas e podem mudar na loja. Link de afiliada, sem custo extra pra você.</p>
+<p id="visitas" hidden></p>
 </div></footer>
 <script>
 // Ofertas da vitrine — atualizar aqui (nome, nicho, de, por, selo, foto, link)
@@ -95,6 +97,22 @@ function render(){
   : '<p class="vazio">Novas ofertas desse nicho chegam amanhã às 9h 💚</p>';
 }
 render();
+// Contador de visitas (só o número; sem dados pessoais)
+(function(){
+  var el=document.getElementById('visitas');
+  var base='https://countapi.mileshilliard.com/api/v1/';
+  var jaContou=false;
+  try{ jaContou=sessionStorage.getItem('acheipromoxi-visita')==='1'; }catch(e){}
+  fetch(base+(jaContou?'get/':'hit/')+'acheipromoxi-visitas')
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      if(typeof d.value!=='number') return;
+      try{ sessionStorage.setItem('acheipromoxi-visita','1'); }catch(e){}
+      el.textContent='👀 '+d.value.toLocaleString('pt-BR')+(d.value===1?' visita':' visitas');
+      el.hidden=false;
+    })
+    .catch(function(){ /* contador fora do ar: some sem quebrar a página */ });
+})();
 </script>
 </body>
 </html>
