@@ -50,6 +50,19 @@ nav div{cursor:pointer;padding:0 10px}nav span{display:block;font-size:21px;marg
 .car-nav button{flex:1}
 .car-dots{text-align:center;margin-top:12px;letter-spacing:5px;color:#b6c6da;font-size:13px}
 .car-dots b{color:#0284c7}
+
+.car-wrap{max-width:520px;margin:0 auto;padding-bottom:120px}
+.car-card{background:#fff;border-radius:24px;padding:16px;box-shadow:0 10px 30px #0b1e3a14}
+.car-card h3{font-size:23px;line-height:1.2;margin:0}
+.car-card img{width:100%;aspect-ratio:640/373;object-fit:cover;border-radius:16px;display:block}
+.car-tab{width:100%;border-collapse:collapse;margin-top:12px}
+.car-tab th{text-align:left;color:#64748b;font-size:13px;padding:6px}
+.car-tab td{padding:5px 6px}
+.car-tab input{width:100%;border:2px solid #dbe7f5;border-radius:12px;padding:11px;text-align:center;font-size:16px}
+.car-check{width:52px;height:46px;border:0;border-radius:12px;background:#e8eff7;font-size:20px;font-weight:900;color:#12233d}
+.car-check.feita{background:#16a34a;color:#fff}
+.car-navfix{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));background:#ffffffee;backdrop-filter:blur(8px);padding:12px 14px;display:flex;gap:10px;max-width:520px;margin:0 auto;z-index:9}
+.car-navfix button{flex:1;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:900}
 .cred{text-align:center;color:#b6c6da;font-size:11px;letter-spacing:.4px;margin-top:30px}.oculto{display:none}
 .hist{display:flex;justify-content:space-between;background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 6px 22px #0b1e3a10}
 </style><script src="https://accounts.google.com/gsi/client" async defer></script><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.svg"></head><body>
@@ -69,12 +82,13 @@ function navAtiva(a){document.querySelectorAll('#nav div').forEach(d=>d.classLis
 function acha(nome){for(const g in D.dados){const c=D.dados[g].find(x=>x.nome===nome);if(c)return{g,...c}}return null}
 
 let pesos=JSON.parse(localStorage.getItem('ex-pesos')||'{}');
-function seriesHTML(nome){const salvo=pesos[nome]||[];let h='<div class="series"><b>Suas séries</b>';
- for(let i=0;i<4;i++){const v=salvo[i]||{};h+=`<div class="serie"><span>${i+1}</span><input type="number" inputmode="decimal" placeholder="kg" value="${v.kg||''}" onchange="salvaSerie('${nome.replace(/'/g,"\\'")}',${i},'kg',this.value)"><input type="number" inputmode="numeric" placeholder="reps" value="${v.reps||''}" onchange="salvaSerie('${nome.replace(/'/g,"\\'")}',${i},'reps',this.value)"><button class="${v.feita?'feita':''}" onclick="marcaSerie(this,'${nome.replace(/'/g,"\\'")}',${i})">${v.feita?'✓ Feita':'Marcar'}</button></div>`}
- return h+'</div>'}
+function seriesHTML(nome){const salvo=pesos[nome]||[];const esc=nome.replace(/'/g,"\\'");
+ let h='<table class="car-tab"><tr><th>Série</th><th>kg</th><th>reps</th><th></th></tr>';
+ for(let i=0;i<4;i++){const v=salvo[i]||{};h+=`<tr><td><b>${i+1}</b></td><td><input type="number" inputmode="decimal" placeholder="kg" value="${v.kg||''}" onchange="salvaSerie('${esc}',${i},'kg',this.value)"></td><td><input type="number" inputmode="numeric" placeholder="reps" value="${v.reps||''}" onchange="salvaSerie('${esc}',${i},'reps',this.value)"></td><td><button class="car-check ${v.feita?'feita':''}" onclick="marcaSerie(this,'${esc}',${i})">✓</button></td></tr>`}
+ return h+'</table>'}
 function salvaSerie(nome,i,campo,valor){pesos[nome]=pesos[nome]||[];pesos[nome][i]=pesos[nome][i]||{};pesos[nome][i][campo]=valor;localStorage.setItem('ex-pesos',JSON.stringify(pesos))}
 function marcaSerie(btn,nome,i){pesos[nome]=pesos[nome]||[];pesos[nome][i]=pesos[nome][i]||{};pesos[nome][i].feita=!pesos[nome][i].feita;localStorage.setItem('ex-pesos',JSON.stringify(pesos));
- btn.classList.toggle('feita',pesos[nome][i].feita);btn.textContent=pesos[nome][i].feita?'✓ Feita':'Marcar';if(pesos[nome][i].feita)descanso(90)}
+ btn.classList.toggle('feita',pesos[nome][i].feita);btn.textContent='✓';if(pesos[nome][i].feita)descanso(90)}
 let timerInt=null;
 function descanso(seg){let box=document.getElementById('timer');if(!box){box=document.createElement('div');box.id='timer';document.body.appendChild(box)}
  clearInterval(timerInt);let resta=seg;
@@ -95,19 +109,21 @@ function treino(){navAtiva('treino');tela.innerHTML=`<div class="sec">Minha fich
 let carL=null,carI=0;
 function iniciarTreino(L){carL=L;carI=0;carrossel()}
 function carrossel(){navAtiva('treino');const lista=D.ficha[carL].map(acha).filter(Boolean);const c=lista[carI];
- tela.innerHTML=`<div class="car-top"><span>Treino ${carL} · ${FICHA[carL][0]}</span><span>${carI+1} de ${lista.length}</span></div>
+ tela.innerHTML=`<div class="car-wrap"><div class="car-top"><span>Treino ${carL} · ${FICHA[carL][0]}</span><span>${carI+1} de ${lista.length}</span></div>
  <div class="car-bar"><i style="width:${(carI+1)/lista.length*100}%"></i></div>
- <div id="car-card">${cardEx(c,carI)}</div>
+ <div class="car-card" id="car-card"><h3>${carI+1}. ${c.nome}</h3><span class="badge">Pega: ${c.pega}</span>
+ <img loading="lazy" decoding="async" src="${c.img}" alt="${c.nome}">
+ <p>${c.txt}</p>${seriesHTML(c.nome)}
+ <button class="btn btn-claro" onclick="trocar('${c.nome.replace(/'/g,"\\'")}')">⇄ Trocar exercício</button></div>
  <div class="car-dots">${lista.map((_,i)=>i===carI?'<b>●</b>':'●').join('')}</div>
- <div class="car-nav"><button class="btn btn-claro" ${carI===0?'disabled style="opacity:.4"':''} onclick="carI--;carrossel()">‹ Anterior</button>
- ${carI<lista.length-1?`<button class="btn btn-azul" onclick="carI++;carrossel()">Próximo ›</button>`:`<button class="btn btn-azul" onclick="concluir('${carL}')">✓ Concluir treino</button>`}</div>
- <button class="btn btn-claro" onclick="abrirFicha('${carL}')">Ver lista completa</button>`;
+ <button class="btn btn-claro" onclick="abrirFicha('${carL}')">Ver lista completa</button></div>
+ <div class="car-navfix"><button class="btn-claro" ${carI===0?'disabled style="opacity:.4"':''} onclick="carI--;carrossel()">‹ Anterior</button>
+ ${carI<lista.length-1?`<button class="btn-azul" style="color:#fff" onclick="carI++;carrossel()">Próximo ›</button>`:`<button class="btn-azul" style="color:#fff" onclick="concluir('${carL}')">✓ Concluir treino</button>`}</div>`;
  let x0=null;const el=document.getElementById('car-card');
  el.ontouchstart=e=>x0=e.touches[0].clientX;
  el.ontouchend=e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;
   if(dx<-60&&carI<lista.length-1){carI++;carrossel()}else if(dx>60&&carI>0){carI--;carrossel()}x0=null};
  window.scrollTo(0,0)}
-
 function abrirFicha(L){navAtiva('treino');const lista=D.ficha[L].map(acha).filter(Boolean);
  tela.innerHTML=`<div class="azul"><small>TREINO ${L} · ${FICHA[L][1].toUpperCase()}</small><h2>${FICHA[L][0]}</h2><p>${lista.length} exercícios</p><button class="btn" onclick="iniciarTreino('${L}')">▶ Iniciar em carrossel</button></div>`+lista.map(cardEx).join('')+`<button class="btn btn-azul" onclick="concluir('${L}')">✓ Concluir treino</button>`}
 function concluir(L){const dia=hoje.toISOString().slice(0,10);if(!hist.some(h=>h.dia===dia&&h.letra===L)){hist.unshift({dia,letra:L,nome:FICHA[L][0]});localStorage.setItem('ex-hist',JSON.stringify(hist))}
