@@ -1,5 +1,5 @@
-const CACHE = 'xgym-v5';
-const CORE = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE = 'xgym-v6';
+const CORE = ['./', './index.html', './manifest.json', './icon-xgym.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
