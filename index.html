@@ -150,7 +150,7 @@ function carrossel(){localStorage.setItem('ex-treino-aberto',JSON.stringify({L:c
  window.scrollTo(0,0)}
 function abrirFicha(L){navAtiva('treino');const lista=D.ficha[L].map(acha).filter(Boolean);
  tela.innerHTML=`<div class="azul"><small>TREINO ${L} · ${FICHA[L][1].toUpperCase()}</small><h2>${FICHA[L][0]}</h2><p>${lista.length} exercícios</p><button class="btn" onclick="iniciarTreino('${L}')">▶ Iniciar em carrossel</button></div>`+lista.map(cardEx).join('')+`<button class="btn btn-azul" onclick="concluir('${L}')">✓ Concluir treino</button>`}
-function concluir(L){localStorage.removeItem('ex-treino-aberto');const _c=checkins();if(!_c.includes(diaLocal(hoje))){_c.push(diaLocal(hoje));localStorage.setItem('ex-checkin',JSON.stringify(_c))}const dia=diaLocal(hoje);if(!hist.some(h=>h.dia===dia&&h.letra===L)){hist.unshift({dia,letra:L,nome:FICHA[L][0]});localStorage.setItem('ex-hist',JSON.stringify(hist))}agendaSync()}
+function concluir(L){localStorage.removeItem('ex-treino-aberto');const _c=checkins();if(!_c.includes(diaLocal(hoje))){_c.push(diaLocal(hoje));localStorage.setItem('ex-checkin',JSON.stringify(_c))}const dia=diaLocal(hoje);if(!hist.some(h=>h.dia===dia&&h.letra===L)){hist.unshift({dia,letra:L,nome:FICHA[L][0]});localStorage.setItem('ex-hist',JSON.stringify(hist))}agendaSync();
  tela.innerHTML=`<div class="azul" style="text-align:center;padding:34px 20px"><h2>Parabéns, Elis!</h2><p>Treino ${L} · ${FICHA[L][0]} concluído</p><button class="btn" onclick="inicio()">Voltar ao início</button></div>`;navAtiva('inicio')}
 
 const FILTROS={
