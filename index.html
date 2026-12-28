@@ -149,7 +149,7 @@ function telaLogin(){navAtiva('inicio');document.getElementById('ola-nome').text
 <button class="btn btn-claro" onclick="entrar()">Já tenho conta · Entrar</button>
 <p id="lg-erro" style="color:#dc2626;font-weight:700"></p></div>`}
 function salvaConta(nome,email){const lembrar=document.getElementById('lg-lembrar')?.checked!==false;const loja=lembrar?localStorage:sessionStorage;loja.setItem('ex-conta',JSON.stringify({nome,email}));inicio()}
-function entrarGmail(){const email=prompt('Digite seu Gmail:');if(email&&email.includes('@'))salvaConta(email.split('@')[0],email)}
+function entrarGmail(){location.href='https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(location.href.split('?')[0]+'?gmail=1')}
 function cadastrar(){const n=document.getElementById('lg-nome').value.trim(),e=document.getElementById('lg-email').value.trim(),s=document.getElementById('lg-senha').value;
  if(!n||!e.includes('@')||s.length<4){document.getElementById('lg-erro').textContent='Preenche nome, e-mail válido e senha com 4+ letras.';return}
  localStorage.setItem('ex-cadastro',JSON.stringify({n,e,s:btoa(s)}));salvaConta(n,e)}
@@ -157,5 +157,5 @@ function entrar(){const e=document.getElementById('lg-email').value.trim(),s=doc
  if(c&&c.e===e&&c.s===btoa(s))salvaConta(c.n,c.e);else document.getElementById('lg-erro').textContent='Conta não encontrada. Cria sua conta primeiro.'}
 function sair(){localStorage.removeItem('ex-conta');sessionStorage.removeItem('ex-conta');telaLogin()}
 
-if(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta'))inicio();else telaLogin();
+if(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta'))inicio();else{telaLogin();if(location.search.includes('gmail=1')){document.getElementById('lg-email').focus();document.getElementById('lg-erro').textContent='Confirma seu Gmail aqui e toca em Criar conta.'}}
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
