@@ -65,7 +65,15 @@ nav div{cursor:pointer;padding:0 10px}nav span{display:block;font-size:21px;marg
 .car-navfix button{flex:1;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:900}
 .cred{text-align:center;color:#b6c6da;font-size:11px;letter-spacing:.4px;margin-top:30px}.oculto{display:none}
 .hist{display:flex;justify-content:space-between;background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 6px 22px #0b1e3a10}
-.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.catcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 22px #0b1e3a14;cursor:pointer}.catcard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block}.cattx{padding:12px 14px 14px}.cattx b{display:block;font-size:17px}.cattx span{color:#5b7290;font-size:14px}.chiprow{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}.chiprow .chip{flex:0 0 auto;margin:0}</style><script src="https://accounts.google.com/gsi/client" async defer></script><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-xgym.svg"><link rel="icon" href="icon-xgym.svg"></head><body>
+.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.catcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 22px #0b1e3a14;cursor:pointer}.catcard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block}.cattx{padding:12px 14px 14px}.cattx b{display:block;font-size:17px}.cattx span{color:#5b7290;font-size:14px}.chiprow{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}.chiprow .chip{flex:0 0 auto;margin:0}/*fluidez-xgym*/
+main{animation:entra .22s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.car-card{animation:entra .22s ease-out}
+button,.chip,.catcard,.gcard,.linha{transition:transform .12s ease,opacity .12s ease;-webkit-tap-highlight-color:transparent}
+button:active,.chip:active,.catcard:active,.gcard:active,.linha:active{transform:scale(.97);opacity:.9}
+img[data-g]{background:#e8eff7;min-height:120px}
+.car-bar i{transition:width .3s ease}
+</style><script src="https://accounts.google.com/gsi/client" async defer></script><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-xgym.svg"><link rel="icon" href="icon-xgym.svg"></head><body>
 <header><div class="logo">X<span>GYM</span></div><div class="ola"><div class="avatar" id="avatar">?</div><div><small id="dia-semana"></small><b id="ola-nome">Bem-vinda</b></div></div></header>
 <main id="tela"></main>
 <div style="position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));text-align:center;color:#9db4cc;font-size:11px;letter-spacing:.4px;pointer-events:none;z-index:8">Criado por Elislaine Almeida</div>
@@ -129,7 +137,7 @@ function carrossel(){localStorage.setItem('ex-treino-aberto',JSON.stringify({L:c
  <button class="btn btn-claro" onclick="abrirFicha('${carL}')">Ver lista completa</button></div>
  <div class="car-navfix"><button class="btn-claro" ${carI===0?'disabled style="opacity:.4"':''} onclick="carI--;carrossel()">‹ Anterior</button>
  ${carI<lista.length-1?`<button class="btn-azul" style="color:#fff" onclick="carI++;carrossel()">Próximo ›</button>`:`<button class="btn-azul" style="color:#fff" onclick="concluir('${carL}')">✓ Concluir treino</button>`}</div>`;
- let x0=null;const el=document.getElementById('car-card');
+ if(lista[carI+1])carregaImgs(lista[carI+1].g);if(lista[carI-1])carregaImgs(lista[carI-1].g);let x0=null;const el=document.getElementById('car-card');
  el.ontouchstart=e=>x0=e.touches[0].clientX;
  el.ontouchend=e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;
   if(dx<-60&&carI<lista.length-1){carI++;carrossel()}else if(dx>60&&carI>0){carI--;carrossel()}x0=null};
