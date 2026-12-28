@@ -21,7 +21,7 @@ main{padding:18px 16px;max-width:640px;margin:auto}
 .gcard{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;border-radius:20px;padding:18px;min-height:104px;cursor:pointer;box-shadow:0 10px 24px #0284c744}
 .gcard b{font-size:19px;display:block}.gcard span{color:#e0f2fe;font-size:14px}
 .busca{width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;box-shadow:0 6px 22px #0b1e3a14;margin-top:12px}
-.ex{background:#fff;border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 6px 22px #0b1e3a14}
+.ex{content-visibility:auto;contain-intrinsic-size:auto 520px;background:#fff;border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 6px 22px #0b1e3a14}
 .ex h3{margin:0 0 8px;font-size:21px}.pega{display:inline-block;background:#e0f2fe;color:#075985;border-radius:999px;padding:5px 13px;font-weight:700;font-size:14px}
 .ex img{width:100%;aspect-ratio:12/7;object-fit:cover;border-radius:16px;margin-top:14px;display:block;background:#0b1e3a}
 .ex p{line-height:1.65;font-size:16px;color:#33475f}
@@ -118,18 +118,18 @@ function filtros(){navAtiva('grupos');
  tela.innerHTML=`<div class="sec">Buscar e filtrar</div><input class="busca" id="busca-f" placeholder="Buscar exercício" oninput="aplicarFiltros()">
  <div class="card" style="margin-top:14px">${Object.entries(FILTROS).map(([sec,ops])=>`<div class="fsec">${sec}</div><div class="chips">${ops.map(o=>`<button class="chip ${sel.has(o)?'on':''}" onclick="toggleChip(this,'${o}')">${o}</button>`).join('')}</div>`).join('')}
  <button class="btn btn-claro" onclick="sel.clear();filtros()">Limpar filtros</button></div><div id="res-f"></div>`;
- aplicarFiltros()}
+ document.getElementById('res-f').innerHTML='<div class="card">Escolhe um filtro ou busca pelo nome pra ver os exercícios.</div>'}
 function toggleChip(el,o){sel.has(o)?sel.delete(o):sel.add(o);el.classList.toggle('on');aplicarFiltros()}
 function aplicarFiltros(){const q=(document.getElementById('busca-f')?.value||'').toLowerCase().trim();let res=[];
  for(const g in D.dados)D.dados[g].forEach(c=>{const t=tagsDe(g,c);
   if(q&&!c.nome.toLowerCase().includes(q))return;
   if([...sel].every(o=>t.includes(o)))res.push({g,...c})});
- document.getElementById('res-f').innerHTML=`<div class="sec">${res.length} exercício(s)${sel.size?' · '+sel.size+' filtro(s)':''}</div>`+(res.length?res.map(cardEx).join(''):'<div class="card">Nenhum exercício com essa combinação. Tira um filtro.</div>')}
+ document.getElementById('res-f').innerHTML=`<div class="sec">${res.length} exercício(s)${sel.size?' · '+sel.size+' filtro(s)':''}</div>`+(res.length?res.slice(0,30).map(cardEx).join('')+(res.length>30?'<div class="card">Mostrando 30 de '+res.length+'. Refina o filtro pra ver o resto.</div>':''):'<div class="card">Nenhum exercício com essa combinação. Tira um filtro.</div>')}
 
 function grupos(){navAtiva('grupos');tela.innerHTML=`<div class="sec">Grupamentos</div><input class="busca" placeholder="Buscar exercício" oninput="buscar(this.value)"><button class="btn btn-azul" onclick="filtros()">Filtros: objetivo, músculo, nível…</button><div id="lista-grupos"><div class="grid">${D.grupos.map(([g,n])=>`<div class="gcard" onclick="abrirGrupo('${g}')"><b>${n}</b><span>${D.dados[g].length} exercícios</span></div>`).join('')}</div></div>`}
 function buscar(q){q=q.toLowerCase().trim();const box=document.getElementById('lista-grupos');if(!q){grupos();return}
  let res=[];for(const g in D.dados)D.dados[g].forEach(c=>{if(c.nome.toLowerCase().includes(q))res.push({g,...c})});
- box.innerHTML=res.length?res.map(cardEx).join(''):'<div class="card">Nenhum exercício com esse nome.</div>'}
+ box.innerHTML=res.length?res.slice(0,30).map(cardEx).join(''):'<div class="card">Nenhum exercício com esse nome.</div>'}
 function abrirGrupo(g,parte){navAtiva('grupos');const nome=D.grupos.find(x=>x[0]===g)[1];const partes=[...new Set(D.dados[g].map(c=>c.parte))];
  const lista=D.dados[g].filter(c=>!parte||c.parte===parte).map(c=>({g,...c}));
  tela.innerHTML=`<div class="azul"><small>GRUPAMENTO</small><h2>${nome}</h2><p>${D.dados[g].length} exercícios · foto começo/final</p></div>
