@@ -34,6 +34,14 @@ nav div{cursor:pointer;padding:0 10px}nav span{display:block;font-size:21px;marg
 .chip{border:2px solid #dbe7f5;background:#fff;color:#12233d;border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;cursor:pointer}
 .chip.on{background:#0284c7;border-color:#0284c7;color:#fff}
 .fsec{font-weight:800;margin-top:18px;font-size:16px}
+
+.series{margin-top:14px}.serie{display:flex;gap:8px;align-items:center;margin-top:8px}
+.serie input{width:86px;border:2px solid #dbe7f5;border-radius:12px;padding:11px;font-size:16px;text-align:center}
+.serie button{border:0;border-radius:12px;padding:12px 16px;font-weight:800;background:#e8eff7;color:#12233d}
+.serie button.feita{background:#16a34a;color:#fff}
+#timer{position:fixed;right:14px;bottom:110px;background:#0b1e3a;color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 14px 34px #0b1e3a55;z-index:10;text-align:center}
+#timer b{font-size:30px;display:block;font-variant-numeric:tabular-nums}
+#timer button{border:0;background:#0284c7;color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;margin:6px 2px 0}
 .cred{text-align:center;color:#b6c6da;font-size:11px;letter-spacing:.4px;margin-top:30px}.oculto{display:none}
 .hist{display:flex;justify-content:space-between;background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 6px 22px #0b1e3a10}
 </style><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.svg"></head><body>
@@ -51,7 +59,22 @@ const letraHoje=['F','A','B','C','D','E','F'][hoje.getDay()];
 let hist=JSON.parse(localStorage.getItem('ex-hist')||'[]');
 function navAtiva(a){document.querySelectorAll('#nav div').forEach(d=>d.classList.toggle('ativo',d.dataset.aba===a));window.scrollTo(0,0)}
 function acha(nome){for(const g in D.dados){const c=D.dados[g].find(x=>x.nome===nome);if(c)return{g,...c}}return null}
-function cardEx(c,i){return `<div class="ex"><h3>${i+1}. ${c.nome}</h3><span class="pega">Pega: ${c.pega}</span><img loading="lazy" decoding="async" src="${c.img}" alt="${c.nome}"><p>${c.txt}</p><button class="btn btn-claro" onclick="trocar('${c.g}','${c.nome.replace(/'/g,"\\'")}')">⇄ Trocar exercício</button></div>`}
+
+let pesos=JSON.parse(localStorage.getItem('ex-pesos')||'{}');
+function seriesHTML(nome){const salvo=pesos[nome]||[];let h='<div class="series"><b>Suas séries</b>';
+ for(let i=0;i<4;i++){const v=salvo[i]||{};h+=`<div class="serie"><span>${i+1}</span><input type="number" inputmode="decimal" placeholder="kg" value="${v.kg||''}" onchange="salvaSerie('${nome.replace(/'/g,"\\'")}',${i},'kg',this.value)"><input type="number" inputmode="numeric" placeholder="reps" value="${v.reps||''}" onchange="salvaSerie('${nome.replace(/'/g,"\\'")}',${i},'reps',this.value)"><button class="${v.feita?'feita':''}" onclick="marcaSerie(this,'${nome.replace(/'/g,"\\'")}',${i})">${v.feita?'✓ Feita':'Marcar'}</button></div>`}
+ return h+'</div>'}
+function salvaSerie(nome,i,campo,valor){pesos[nome]=pesos[nome]||[];pesos[nome][i]=pesos[nome][i]||{};pesos[nome][i][campo]=valor;localStorage.setItem('ex-pesos',JSON.stringify(pesos))}
+function marcaSerie(btn,nome,i){pesos[nome]=pesos[nome]||[];pesos[nome][i]=pesos[nome][i]||{};pesos[nome][i].feita=!pesos[nome][i].feita;localStorage.setItem('ex-pesos',JSON.stringify(pesos));
+ btn.classList.toggle('feita',pesos[nome][i].feita);btn.textContent=pesos[nome][i].feita?'✓ Feita':'Marcar';if(pesos[nome][i].feita)descanso(90)}
+let timerInt=null;
+function descanso(seg){let box=document.getElementById('timer');if(!box){box=document.createElement('div');box.id='timer';document.body.appendChild(box)}
+ clearInterval(timerInt);let resta=seg;
+ const mostra=()=>{box.innerHTML=`<small>DESCANSO</small><b>${Math.floor(resta/60)}:${String(resta%60).padStart(2,'0')}</b><button onclick="descanso(60)">60s</button><button onclick="descanso(90)">90s</button><button onclick="paraTimer()">✕</button>`};
+ mostra();timerInt=setInterval(()=>{resta--;if(resta<=0){paraTimer();navigator.vibrate&&navigator.vibrate([200,100,200]);alert('Descanso acabou. Próxima série!')}else mostra()},1000)}
+function paraTimer(){clearInterval(timerInt);document.getElementById('timer')?.remove()}
+
+function cardEx(c,i){return `<div class="ex"><h3>${i+1}. ${c.nome}</h3><span class="pega">Pega: ${c.pega}</span><img loading="lazy" decoding="async" src="${c.img}" alt="${c.nome}"><p>${c.txt}</p>${seriesHTML(c.nome)}<button class="btn btn-claro" onclick="trocar('${c.g}','${c.nome.replace(/'/g,"\\'")}')">⇄ Trocar exercício</button></div>`}
 function inicio(){navAtiva('inicio');const conta=JSON.parse(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta')||'{}');if(conta.nome){document.getElementById('ola-nome').textContent='Olá, '+conta.nome;document.getElementById('avatar').textContent=conta.nome[0].toUpperCase()}const L=letraHoje;const feitos=new Set(hist.map(h=>h.dia));
  const semana=['SEG','TER','QUA','QUI','SEX','SÁB'].map((d,i)=>{const dt=new Date(hoje);dt.setDate(hoje.getDate()-((hoje.getDay()+6)%7)+i);const ok=feitos.has(dt.toISOString().slice(0,10));return `<div class="${ok?'ok':''}">${d}<i>${ok?'✓':dt.getDate()}</i></div>`}).join('');
  tela.innerHTML=`<div class="azul"><small>TREINO ${L} · HOJE</small><h2>${FICHA[L][0]}</h2><p>${D.ficha[L].length} exercícios · cerca de 1h</p><button class="btn" onclick="abrirFicha('${L}')">Começar treino</button></div>
