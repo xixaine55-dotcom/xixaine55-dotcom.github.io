@@ -1,4 +1,4 @@
-const CACHE = 'exercicios-v4';
+const CACHE = 'xgym-v5';
 const CORE = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {

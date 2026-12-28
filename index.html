@@ -90,7 +90,7 @@ function inicio(){navAtiva('inicio');const conta=JSON.parse(localStorage.getItem
  <div class="sec">Grupamentos</div><div class="grid">${D.grupos.slice(0,4).map(([g,n])=>`<div class="gcard" onclick="abrirGrupo('${g}')"><b>${n}</b><span>${D.dados[g].length} exercícios</span></div>`).join('')}</div>
  <div class="card">💧 <b>Beba água e descanse sempre</b><br><span style="color:#5b7290">Água durante o treino e descanso entre as séries fazem parte do resultado.</span></div>
  <p class="cred">Criado por Elislaine Almeida</p>`}
-function treino(){navAtiva('treino');tela.innerHTML=`<div class="sec">Minha ficha A–F</div>`+Object.keys(FICHA).map(L=>`<div class="linha" onclick="abrirFicha('${L}')"><div class="letra">${L}</div><div><b>${FICHA[L][0]}</b><small>${FICHA[L][1]} · ${D.ficha[L].length} exercícios</small></div><div class="seta">›</div></div>`).join('')}
+function treino(){navAtiva('treino');tela.innerHTML=`<div class="sec">Minha ficha A–F</div>`+Object.keys(FICHA).map(L=>`<div class="linha" onclick="iniciarTreino('${L}')"><div class="letra">${L}</div><div><b>${FICHA[L][0]}</b><small>${FICHA[L][1]} · ${D.ficha[L].length} exercícios</small></div><div class="seta">›</div></div>`).join('')}
 
 let carL=null,carI=0;
 function iniciarTreino(L){carL=L;carI=0;carrossel()}
