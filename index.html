@@ -95,8 +95,8 @@ function seriesHTML(nome){const salvo=pesos[nome]||[];const esc=nome.replace(/'/
  let h='<table class="car-tab"><tr><th>Série</th><th>kg</th><th>reps</th><th></th></tr>';
  for(let i=0;i<4;i++){const v=salvo[i]||{};h+=`<tr><td><b>${i+1}</b></td><td><input type="number" inputmode="decimal" placeholder="kg" value="${v.kg||''}" onchange="salvaSerie('${esc}',${i},'kg',this.value)"></td><td><input type="number" inputmode="numeric" placeholder="reps" value="${v.reps||''}" onchange="salvaSerie('${esc}',${i},'reps',this.value)"></td><td><button class="car-check ${v.feita?'feita':''}" onclick="marcaSerie(this,'${esc}',${i})">✓</button></td></tr>`}
  return h+'</table>'}
-function salvaSerie(nome,i,campo,valor){pesos[nome]=pesos[nome]||[];pesos[nome][i]=pesos[nome][i]||{};pesos[nome][i][campo]=valor;localStorage.setItem('ex-pesos',JSON.stringify(pesos))}
-function marcaSerie(btn,nome,i){pesos[nome]=pesos[nome]||[];pesos[nome][i]=pesos[nome][i]||{};pesos[nome][i].feita=!pesos[nome][i].feita;localStorage.setItem('ex-pesos',JSON.stringify(pesos));
+function salvaSerie(nome,i,campo,valor){pesos[nome]=pesos[nome]||[];pesos[nome][i]=pesos[nome][i]||{};pesos[nome][i][campo]=valor;localStorage.setItem('ex-pesos',JSON.stringify(pesos));agendaSync()}
+function marcaSerie(btn,nome,i){pesos[nome]=pesos[nome]||[];pesos[nome][i]=pesos[nome][i]||{};pesos[nome][i].feita=!pesos[nome][i].feita;localStorage.setItem('ex-pesos',JSON.stringify(pesos));agendaSync();
  btn.classList.toggle('feita',pesos[nome][i].feita);btn.textContent='✓';if(pesos[nome][i].feita)descanso(90)}
 let timerInt=null;
 function descanso(seg){let box=document.getElementById('timer');if(!box){box=document.createElement('div');box.id='timer';document.body.appendChild(box)}
@@ -116,7 +116,7 @@ function abrirCategoria(cat){navAtiva('inicio');let res=[];
  tela.innerHTML=`<div class="sec">${cat} · ${res.length} exercícios</div><button class="btn btn-claro" onclick="inicio()">‹ Voltar</button>`+res.slice(0,30).map(cardEx).join('')+(res.length>30?'<div class="card">Mostrando 30 de '+res.length+'. Usa a busca em Grupos pra achar o resto.</div>':'');window.scrollTo(0,0)}
 function chipCat(ch){if(ch==='Corpo inteiro'){sel=new Set(['Corpo Todo (Full Body)']);filtros();aplicarFiltros()}else if(ch==='Academia'){sel=new Set(['Academia Completa']);filtros();aplicarFiltros()}else if(ch==='Halteres'){sel=new Set(['Apenas Halteres']);filtros();aplicarFiltros()}else if(ch==='HIIT e cardio')abrirCategoria('HIIT, Cardio');else if(ch==='Alongamento')abrirCategoria('Alongar');else abrirCategoria(ch)}
 function checkins(){try{return JSON.parse(localStorage.getItem('ex-checkin')||'[]')}catch(e){return[]}}
-function fazerCheckin(){const c=checkins();const dia=diaLocal(hoje);if(!c.includes(dia)){c.push(dia);localStorage.setItem('ex-checkin',JSON.stringify(c))}inicio()}
+function fazerCheckin(){const c=checkins();const dia=diaLocal(hoje);if(!c.includes(dia)){c.push(dia);localStorage.setItem('ex-checkin',JSON.stringify(c));agendaSync()}inicio()}
 function cardCheckin(){const c=new Set(checkins());const dia=diaLocal(hoje);let seq=0;const d=new Date(hoje);if(!c.has(dia))d.setDate(d.getDate()-1);while(c.has(diaLocal(d))){seq++;d.setDate(d.getDate()-1)}
  const dias=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'].map((n,i)=>{const dt=new Date(hoje);dt.setDate(hoje.getDate()-((hoje.getDay()+6)%7)+i);const ok=c.has(diaLocal(dt));const hj=diaLocal(dt)===dia;return `<div class="${ok?'ok':''} ${hj?'hoje':''}">${n}<i>${ok?'✓':dt.getDate()}</i></div>`}).join('');
  return `<div class="checkin"><h3>Check-in de hoje</h3><p>Sequência: <b>${seq} ${seq===1?'dia':'dias'}</b></p><div class="dias">${dias}</div>${c.has(dia)?'<button class="btn btn-claro" disabled>Check-in feito hoje ✓</button>':'<button class="btn btn-azul" style="color:#fff" onclick="fazerCheckin()">✓ Fazer check-in</button>'}</div>`}
@@ -150,7 +150,7 @@ function carrossel(){localStorage.setItem('ex-treino-aberto',JSON.stringify({L:c
  window.scrollTo(0,0)}
 function abrirFicha(L){navAtiva('treino');const lista=D.ficha[L].map(acha).filter(Boolean);
  tela.innerHTML=`<div class="azul"><small>TREINO ${L} · ${FICHA[L][1].toUpperCase()}</small><h2>${FICHA[L][0]}</h2><p>${lista.length} exercícios</p><button class="btn" onclick="iniciarTreino('${L}')">▶ Iniciar em carrossel</button></div>`+lista.map(cardEx).join('')+`<button class="btn btn-azul" onclick="concluir('${L}')">✓ Concluir treino</button>`}
-function concluir(L){localStorage.removeItem('ex-treino-aberto');const _c=checkins();if(!_c.includes(diaLocal(hoje))){_c.push(diaLocal(hoje));localStorage.setItem('ex-checkin',JSON.stringify(_c))}const dia=diaLocal(hoje);if(!hist.some(h=>h.dia===dia&&h.letra===L)){hist.unshift({dia,letra:L,nome:FICHA[L][0]});localStorage.setItem('ex-hist',JSON.stringify(hist))}
+function concluir(L){localStorage.removeItem('ex-treino-aberto');const _c=checkins();if(!_c.includes(diaLocal(hoje))){_c.push(diaLocal(hoje));localStorage.setItem('ex-checkin',JSON.stringify(_c))}const dia=diaLocal(hoje);if(!hist.some(h=>h.dia===dia&&h.letra===L)){hist.unshift({dia,letra:L,nome:FICHA[L][0]});localStorage.setItem('ex-hist',JSON.stringify(hist))}agendaSync()}
  tela.innerHTML=`<div class="azul" style="text-align:center;padding:34px 20px"><h2>Parabéns, Elis!</h2><p>Treino ${L} · ${FICHA[L][0]} concluído</p><button class="btn" onclick="inicio()">Voltar ao início</button></div>`;navAtiva('inicio')}
 
 const FILTROS={
@@ -202,7 +202,7 @@ function abrirGrupo(g,parte){navAtiva('grupos');const nome=D.grupos.find(x=>x[0]
 function trocar(g,atual,noCarrossel){const opcoes=D.dados[g].filter(c=>c.nome!==atual).slice(0,3);
  tela.innerHTML=`<div class="sec">Trocar exercício</div><p style="color:#5b7290">Sai: <s>${atual}</s> · opções do mesmo músculo:</p>`+opcoes.map((c,i)=>cardEx({g,...c},i)+(noCarrossel?`<button class="btn btn-azul" style="color:#fff" onclick="aplicarTroca('${c.nome.replace(/'/g,"\'")}')">Usar este no treino</button>`:'')) .join('')+`<button class="btn btn-claro" onclick="${noCarrossel?'carrossel()':`abrirGrupo('${g}')`}">Voltar</button>`;navAtiva(noCarrossel?'treino':'grupos')}
 function aplicarTroca(nome){if(carL!=null)D.ficha[carL][carI]=nome;carrossel()}
-function historico(){navAtiva('historico');const conta=JSON.parse(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta')||'{}');tela.innerHTML=`<div class="sec">Treinos feitos</div>`+(hist.length?hist.map(h=>`<div class="hist"><div><b>Treino ${h.letra} · ${h.nome}</b><br><small style="color:#5b7290">${h.dia.split('-').reverse().join('/')}</small></div><b style="color:#0284c7">✓</b></div>`).join('')+'<button class="btn btn-claro" onclick="sair()">Sair da conta</button>':'<div class="card">Nenhum treino concluído ainda. Quando concluir, fica guardado aqui.</div><button class="btn btn-claro" onclick="sair()">Sair da conta</button>')}
+function historico(){navAtiva('historico');const conta=JSON.parse(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta')||'{}');tela.innerHTML=`<div class="sec">Treinos feitos</div><div class="card" style="padding:14px 18px"><b>Backup no Google:</b> ${syncStatus}${syncToken?'':'<button class="btn btn-azul" style="color:#fff" onclick="viaGoogle=true;iniciarSync();setTimeout(historico,3000)">Salvar no Google</button>'}</div>`+(hist.length?hist.map(h=>`<div class="hist"><div><b>Treino ${h.letra} · ${h.nome}</b><br><small style="color:#5b7290">${h.dia.split('-').reverse().join('/')}</small></div><b style="color:#0284c7">✓</b></div>`).join('')+'<button class="btn btn-claro" onclick="sair()">Sair da conta</button>':'<div class="card">Nenhum treino concluído ainda. Quando concluir, fica guardado aqui.</div><button class="btn btn-claro" onclick="sair()">Sair da conta</button>')}
 document.querySelectorAll('#nav div').forEach(d=>d.onclick=()=>({inicio,treino,grupos,historico}[d.dataset.aba])());
 
 function telaLogin(){navAtiva('inicio');document.getElementById('ola-nome').textContent='Bem-vinda';document.getElementById('avatar').textContent='?';tela.innerHTML=`<div class="azul" style="text-align:center;padding:30px 20px"><small>XGYM</small><h2>Bem-vinda</h2><p>Entre pra guardar seu treino e histórico</p></div>
@@ -214,9 +214,39 @@ function telaLogin(){navAtiva('inicio');document.getElementById('ola-nome').text
 <label style="display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:700"><input type="checkbox" id="lg-lembrar" checked style="width:22px;height:22px"> Manter conectado neste celular</label><button class="btn btn-azul" onclick="cadastrar()">Criar conta</button>
 <button class="btn btn-claro" onclick="entrar()">Já tenho conta · Entrar</button>
 <p id="lg-erro" style="color:#dc2626;font-weight:700"></p></div>`}
-function salvaConta(nome,email){const lembrar=document.getElementById('lg-lembrar')?.checked!==false;const loja=lembrar?localStorage:sessionStorage;loja.setItem('ex-conta',JSON.stringify({nome,email}));inicio()}
+
+/*sync-google-drive*/
+let syncToken=null,syncFileId=null,syncTimer=null,syncStatus='Salvo no celular',viaGoogle=false;
+function dadosLocais(){return{'ex-hist':JSON.parse(localStorage.getItem('ex-hist')||'[]'),'ex-pesos':JSON.parse(localStorage.getItem('ex-pesos')||'{}'),'ex-checkin':checkins()}}
+function mesclaDados(local,remoto){remoto=remoto||{};
+ const check=[...new Set([...(local['ex-checkin']||[]),...(remoto['ex-checkin']||[])])].sort();
+ const histMap={};[...(remoto['ex-hist']||[]),...(local['ex-hist']||[])].forEach(h=>{if(h&&h.dia&&h.letra)histMap[h.dia+'|'+h.letra]=h});
+ const histM=Object.values(histMap).sort((a,b)=>b.dia.localeCompare(a.dia));
+ const pesosM={};const nomes=new Set([...Object.keys(local['ex-pesos']||{}),...Object.keys(remoto['ex-pesos']||{})]);
+ nomes.forEach(n=>{const a=(local['ex-pesos']||{})[n]||[],b=(remoto['ex-pesos']||{})[n]||[];
+  const maxPeso=x=>Math.max(0,...x.map(s=>parseFloat(s&&s.peso)||0));
+  pesosM[n]=(a.length>b.length||(a.length===b.length&&maxPeso(a)>=maxPeso(b)))?a:b});
+ return{'ex-hist':histM,'ex-pesos':pesosM,'ex-checkin':check}}
+function aplicaDados(d){hist=d['ex-hist'];pesos=d['ex-pesos'];localStorage.setItem('ex-hist',JSON.stringify(hist));localStorage.setItem('ex-pesos',JSON.stringify(pesos));localStorage.setItem('ex-checkin',JSON.stringify(d['ex-checkin']))}
+function agendaSync(){if(!syncToken)return;syncStatus='Salvando…';clearTimeout(syncTimer);syncTimer=setTimeout(sobeBackup,2000)}
+async function driveFetch(url,opt){const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+syncToken,...(opt&&opt.headers||{})}});if(!r.ok)throw new Error('drive '+r.status);return r}
+async function achaBackup(){const q=encodeURIComponent("name='xgym-backup.json'");const r=await driveFetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+q+'&fields=files(id,name)');const d=await r.json();return d.files&&d.files[0]?d.files[0].id:null}
+async function sobeBackup(){if(!syncToken)return;try{syncStatus='Salvando…';const corpo=JSON.stringify(dadosLocais());
+ if(!syncFileId)syncFileId=await achaBackup();
+ if(syncFileId){await driveFetch('https://www.googleapis.com/upload/drive/v3/files/'+syncFileId+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:corpo})}
+ else{const meta={name:'xgym-backup.json',parents:['appDataFolder']};const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));fd.append('file',new Blob([corpo],{type:'application/json'}));
+  const r=await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',body:fd});syncFileId=(await r.json()).id}
+ syncStatus='Salvo no Google ✓'}catch(e){syncStatus=navigator.onLine?'Salvo no celular (Google indisponível)':'Sem conexão — salvo no celular'}}
+async function baixaEMescla(){try{syncFileId=await achaBackup();
+ if(syncFileId){const r=await driveFetch('https://www.googleapis.com/drive/v3/files/'+syncFileId+'?alt=media');const remoto=await r.json();aplicaDados(mesclaDados(dadosLocais(),remoto))}
+ await sobeBackup()}catch(e){syncStatus=navigator.onLine?'Salvo no celular (Google indisponível)':'Sem conexão — salvo no celular'}}
+function iniciarSync(){if(!window.google?.accounts?.oauth2){syncStatus='Salvo no celular';return}
+ try{const tc=google.accounts.oauth2.initTokenClient({client_id:'293731085772-3c69nkv025j42bh3q3cshepv9kfk4v1i.apps.googleusercontent.com',scope:'https://www.googleapis.com/auth/drive.appdata',
+ callback:r=>{if(r&&r.access_token){syncToken=r.access_token;baixaEMescla()}else syncStatus='Salvo no celular'},
+ error_callback:()=>{syncStatus='Salvo no celular'}});tc.requestAccessToken({prompt:''})}catch(e){syncStatus='Salvo no celular'}}
+function salvaConta(nome,email){const lembrar=document.getElementById('lg-lembrar')?.checked!==false;const loja=lembrar?localStorage:sessionStorage;loja.setItem('ex-conta',JSON.stringify({nome,email}));inicio();if(viaGoogle)iniciarSync()}
 function entrarGmail(){if(!window.google?.accounts?.id){document.getElementById('lg-erro').textContent='Google ainda carregando, toca de novo.';return}
- google.accounts.id.initialize({client_id:'293731085772-3c69nkv025j42bh3q3cshepv9kfk4v1i.apps.googleusercontent.com',callback:r=>{try{const u=JSON.parse(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));salvaConta(u.name||u.email.split('@')[0],u.email)}catch(e){document.getElementById('lg-erro').textContent='Não consegui entrar com o Google.'}}});
+ google.accounts.id.initialize({client_id:'293731085772-3c69nkv025j42bh3q3cshepv9kfk4v1i.apps.googleusercontent.com',callback:r=>{try{const u=JSON.parse(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));viaGoogle=true;salvaConta(u.name||u.email.split('@')[0],u.email)}catch(e){document.getElementById('lg-erro').textContent='Não consegui entrar com o Google.'}}});
  google.accounts.id.prompt()}
 function cadastrar(){const n=document.getElementById('lg-nome').value.trim(),e=document.getElementById('lg-email').value.trim(),s=document.getElementById('lg-senha').value;
  if(!n||!e.includes('@')||s.length<4){document.getElementById('lg-erro').textContent='Preenche nome, e-mail válido e senha com 4+ letras.';return}
