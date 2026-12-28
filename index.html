@@ -118,7 +118,7 @@ function treino(){navAtiva('treino');tela.innerHTML=`<div class="sec">Minha fich
 
 let carL=null,carI=0;
 function iniciarTreino(L){carL=L;carI=0;carrossel()}
-function carrossel(){navAtiva('treino');const lista=D.ficha[carL].map(acha).filter(Boolean);const c=lista[carI];
+function carrossel(){localStorage.setItem('ex-treino-aberto',JSON.stringify({L:carL,i:carI,dia:new Date().toISOString().slice(0,10)}));navAtiva('treino');const lista=D.ficha[carL].map(acha).filter(Boolean);const c=lista[carI];
  tela.innerHTML=`<div class="car-wrap"><div class="car-top"><span>Treino ${carL} · ${FICHA[carL][0]}</span><span>${carI+1} de ${lista.length}</span></div>
  <div class="car-bar"><i style="width:${(carI+1)/lista.length*100}%"></i></div>
  <div class="car-card" id="car-card"><h3>${carI+1}. ${c.nome}</h3><span class="badge">Pega: ${c.pega}</span>
@@ -136,7 +136,7 @@ function carrossel(){navAtiva('treino');const lista=D.ficha[carL].map(acha).filt
  window.scrollTo(0,0)}
 function abrirFicha(L){navAtiva('treino');const lista=D.ficha[L].map(acha).filter(Boolean);
  tela.innerHTML=`<div class="azul"><small>TREINO ${L} · ${FICHA[L][1].toUpperCase()}</small><h2>${FICHA[L][0]}</h2><p>${lista.length} exercícios</p><button class="btn" onclick="iniciarTreino('${L}')">▶ Iniciar em carrossel</button></div>`+lista.map(cardEx).join('')+`<button class="btn btn-azul" onclick="concluir('${L}')">✓ Concluir treino</button>`}
-function concluir(L){const dia=hoje.toISOString().slice(0,10);if(!hist.some(h=>h.dia===dia&&h.letra===L)){hist.unshift({dia,letra:L,nome:FICHA[L][0]});localStorage.setItem('ex-hist',JSON.stringify(hist))}
+function concluir(L){localStorage.removeItem('ex-treino-aberto');const dia=hoje.toISOString().slice(0,10);if(!hist.some(h=>h.dia===dia&&h.letra===L)){hist.unshift({dia,letra:L,nome:FICHA[L][0]});localStorage.setItem('ex-hist',JSON.stringify(hist))}
  tela.innerHTML=`<div class="azul" style="text-align:center;padding:34px 20px"><h2>Parabéns, Elis!</h2><p>Treino ${L} · ${FICHA[L][0]} concluído</p><button class="btn" onclick="inicio()">Voltar ao início</button></div>`;navAtiva('inicio')}
 
 const FILTROS={
@@ -210,5 +210,5 @@ function entrar(){const e=document.getElementById('lg-email').value.trim(),s=doc
  if(c&&c.e===e&&c.s===btoa(s))salvaConta(c.n,c.e);else document.getElementById('lg-erro').textContent='Conta não encontrada. Cria sua conta primeiro.'}
 function sair(){localStorage.removeItem('ex-conta');sessionStorage.removeItem('ex-conta');telaLogin()}
 
-if(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta'))inicio();else{telaLogin();if(location.search.includes('gmail=1')){document.getElementById('lg-email').focus();document.getElementById('lg-erro').textContent='Confirma seu Gmail aqui e toca em Criar conta.'}}
+if(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta'))try{const aberto=JSON.parse(localStorage.getItem('ex-treino-aberto')||'null');if(aberto&&aberto.dia===new Date().toISOString().slice(0,10)&&D.ficha[aberto.L]){carL=aberto.L;carI=Math.min(aberto.i,D.ficha[aberto.L].length-1);carrossel()}else inicio()}catch(e){inicio()}else{telaLogin();if(location.search.includes('gmail=1')){document.getElementById('lg-email').focus();document.getElementById('lg-erro').textContent='Confirma seu Gmail aqui e toca em Criar conta.'}}
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
