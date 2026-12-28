@@ -42,6 +42,14 @@ nav div{cursor:pointer;padding:0 10px}nav span{display:block;font-size:21px;marg
 #timer{position:fixed;right:14px;bottom:110px;background:#0b1e3a;color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 14px 34px #0b1e3a55;z-index:10;text-align:center}
 #timer b{font-size:30px;display:block;font-variant-numeric:tabular-nums}
 #timer button{border:0;background:#0284c7;color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;margin:6px 2px 0}
+
+.car-top{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 12px;font-weight:800}
+.car-bar{height:8px;background:#dbe7f5;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.car-bar i{display:block;height:100%;background:#0284c7;border-radius:99px;transition:width .25s}
+.car-nav{display:flex;gap:10px;margin-top:14px}
+.car-nav button{flex:1}
+.car-dots{text-align:center;margin-top:12px;letter-spacing:5px;color:#b6c6da;font-size:13px}
+.car-dots b{color:#0284c7}
 .cred{text-align:center;color:#b6c6da;font-size:11px;letter-spacing:.4px;margin-top:30px}.oculto{display:none}
 .hist{display:flex;justify-content:space-between;background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 6px 22px #0b1e3a10}
 </style><script src="https://accounts.google.com/gsi/client" async defer></script><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.svg"></head><body>
@@ -77,14 +85,31 @@ function paraTimer(){clearInterval(timerInt);document.getElementById('timer')?.r
 function cardEx(c,i){return `<div class="ex"><h3>${i+1}. ${c.nome}</h3><span class="pega">Pega: ${c.pega}</span><img loading="lazy" decoding="async" src="${c.img}" alt="${c.nome}"><p>${c.txt}</p>${seriesHTML(c.nome)}<button class="btn btn-claro" onclick="trocar('${c.g}','${c.nome.replace(/'/g,"\\'")}')">⇄ Trocar exercício</button></div>`}
 function inicio(){navAtiva('inicio');const conta=JSON.parse(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta')||'{}');if(conta.nome){document.getElementById('ola-nome').textContent='Olá, '+conta.nome;document.getElementById('avatar').textContent=conta.nome[0].toUpperCase()}const L=letraHoje;const feitos=new Set(hist.map(h=>h.dia));
  const semana=['SEG','TER','QUA','QUI','SEX','SÁB'].map((d,i)=>{const dt=new Date(hoje);dt.setDate(hoje.getDate()-((hoje.getDay()+6)%7)+i);const ok=feitos.has(dt.toISOString().slice(0,10));return `<div class="${ok?'ok':''}">${d}<i>${ok?'✓':dt.getDate()}</i></div>`}).join('');
- tela.innerHTML=`<div class="azul"><small>TREINO ${L} · HOJE</small><h2>${FICHA[L][0]}</h2><p>${D.ficha[L].length} exercícios · cerca de 1h</p><button class="btn" onclick="abrirFicha('${L}')">Começar treino</button></div>
+ tela.innerHTML=`<div class="azul"><small>TREINO ${L} · HOJE</small><h2>${FICHA[L][0]}</h2><p>${D.ficha[L].length} exercícios · cerca de 1h</p><button class="btn" onclick="iniciarTreino('${L}')">Começar treino</button></div>
  <div class="sec">Sua semana</div><div class="card"><div class="semana">${semana}</div></div>
  <div class="sec">Grupamentos</div><div class="grid">${D.grupos.slice(0,4).map(([g,n])=>`<div class="gcard" onclick="abrirGrupo('${g}')"><b>${n}</b><span>${D.dados[g].length} exercícios</span></div>`).join('')}</div>
  <div class="card">💧 <b>Beba água e descanse sempre</b><br><span style="color:#5b7290">Água durante o treino e descanso entre as séries fazem parte do resultado.</span></div>
  <p class="cred">Criado por Elislaine Almeida</p>`}
 function treino(){navAtiva('treino');tela.innerHTML=`<div class="sec">Minha ficha A–F</div>`+Object.keys(FICHA).map(L=>`<div class="linha" onclick="abrirFicha('${L}')"><div class="letra">${L}</div><div><b>${FICHA[L][0]}</b><small>${FICHA[L][1]} · ${D.ficha[L].length} exercícios</small></div><div class="seta">›</div></div>`).join('')}
+
+let carL=null,carI=0;
+function iniciarTreino(L){carL=L;carI=0;carrossel()}
+function carrossel(){navAtiva('treino');const lista=D.ficha[carL].map(acha).filter(Boolean);const c=lista[carI];
+ tela.innerHTML=`<div class="car-top"><span>Treino ${carL} · ${FICHA[carL][0]}</span><span>${carI+1} de ${lista.length}</span></div>
+ <div class="car-bar"><i style="width:${(carI+1)/lista.length*100}%"></i></div>
+ <div id="car-card">${cardEx(c,carI)}</div>
+ <div class="car-dots">${lista.map((_,i)=>i===carI?'<b>●</b>':'●').join('')}</div>
+ <div class="car-nav"><button class="btn btn-claro" ${carI===0?'disabled style="opacity:.4"':''} onclick="carI--;carrossel()">‹ Anterior</button>
+ ${carI<lista.length-1?`<button class="btn btn-azul" onclick="carI++;carrossel()">Próximo ›</button>`:`<button class="btn btn-azul" onclick="concluir('${carL}')">✓ Concluir treino</button>`}</div>
+ <button class="btn btn-claro" onclick="abrirFicha('${carL}')">Ver lista completa</button>`;
+ let x0=null;const el=document.getElementById('car-card');
+ el.ontouchstart=e=>x0=e.touches[0].clientX;
+ el.ontouchend=e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;
+  if(dx<-60&&carI<lista.length-1){carI++;carrossel()}else if(dx>60&&carI>0){carI--;carrossel()}x0=null};
+ window.scrollTo(0,0)}
+
 function abrirFicha(L){navAtiva('treino');const lista=D.ficha[L].map(acha).filter(Boolean);
- tela.innerHTML=`<div class="azul"><small>TREINO ${L} · ${FICHA[L][1].toUpperCase()}</small><h2>${FICHA[L][0]}</h2><p>${lista.length} exercícios</p></div>`+lista.map(cardEx).join('')+`<button class="btn btn-azul" onclick="concluir('${L}')">✓ Concluir treino</button>`}
+ tela.innerHTML=`<div class="azul"><small>TREINO ${L} · ${FICHA[L][1].toUpperCase()}</small><h2>${FICHA[L][0]}</h2><p>${lista.length} exercícios</p><button class="btn" onclick="iniciarTreino('${L}')">▶ Iniciar em carrossel</button></div>`+lista.map(cardEx).join('')+`<button class="btn btn-azul" onclick="concluir('${L}')">✓ Concluir treino</button>`}
 function concluir(L){const dia=hoje.toISOString().slice(0,10);if(!hist.some(h=>h.dia===dia&&h.letra===L)){hist.unshift({dia,letra:L,nome:FICHA[L][0]});localStorage.setItem('ex-hist',JSON.stringify(hist))}
  tela.innerHTML=`<div class="azul" style="text-align:center;padding:34px 20px"><h2>Parabéns, Elis!</h2><p>Treino ${L} · ${FICHA[L][0]} concluído</p><button class="btn" onclick="inicio()">Voltar ao início</button></div>`;navAtiva('inicio')}
 
