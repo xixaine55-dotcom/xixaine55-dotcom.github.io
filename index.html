@@ -236,14 +236,14 @@ async function sobeBackup(){if(!syncToken)return;try{syncStatus='Salvando…';co
  if(syncFileId){await driveFetch('https://www.googleapis.com/upload/drive/v3/files/'+syncFileId+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:corpo})}
  else{const meta={name:'xgym-backup.json',parents:['appDataFolder']};const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));fd.append('file',new Blob([corpo],{type:'application/json'}));
   const r=await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',body:fd});syncFileId=(await r.json()).id}
- syncStatus='Salvo no Google ✓'}catch(e){syncStatus=navigator.onLine?'Salvo no celular (Google indisponível)':'Sem conexão — salvo no celular'}}
+ syncStatus='Salvo no Google ✓';if(document.querySelector('#nav .ativo')?.dataset.aba==='historico')historico()}catch(e){syncStatus=navigator.onLine?'Salvo no celular (Google indisponível)':'Sem conexão — salvo no celular'}}
 async function baixaEMescla(){try{syncFileId=await achaBackup();
  if(syncFileId){const r=await driveFetch('https://www.googleapis.com/drive/v3/files/'+syncFileId+'?alt=media');const remoto=await r.json();aplicaDados(mesclaDados(dadosLocais(),remoto))}
  await sobeBackup()}catch(e){syncStatus=navigator.onLine?'Salvo no celular (Google indisponível)':'Sem conexão — salvo no celular'}}
 function iniciarSync(){if(!window.google?.accounts?.oauth2){syncStatus='Salvo no celular';return}
  try{const tc=google.accounts.oauth2.initTokenClient({client_id:'293731085772-3c69nkv025j42bh3q3cshepv9kfk4v1i.apps.googleusercontent.com',scope:'https://www.googleapis.com/auth/drive.appdata',
  callback:r=>{if(r&&r.access_token){syncToken=r.access_token;baixaEMescla()}else syncStatus='Salvo no celular'},
- error_callback:()=>{syncStatus='Salvo no celular'}});tc.requestAccessToken({prompt:''})}catch(e){syncStatus='Salvo no celular'}}
+ error_callback:()=>{syncStatus='Salvo no celular'}});tc.requestAccessToken({prompt:'consent'})}catch(e){syncStatus='Salvo no celular'}}
 function salvaConta(nome,email){const lembrar=document.getElementById('lg-lembrar')?.checked!==false;const loja=lembrar?localStorage:sessionStorage;loja.setItem('ex-conta',JSON.stringify({nome,email}));inicio();if(viaGoogle)iniciarSync()}
 function entrarGmail(){if(!window.google?.accounts?.id){document.getElementById('lg-erro').textContent='Google ainda carregando, toca de novo.';return}
  google.accounts.id.initialize({client_id:'293731085772-3c69nkv025j42bh3q3cshepv9kfk4v1i.apps.googleusercontent.com',callback:r=>{try{const u=JSON.parse(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));viaGoogle=true;salvaConta(u.name||u.email.split('@')[0],u.email)}catch(e){document.getElementById('lg-erro').textContent='Não consegui entrar com o Google.'}}});
