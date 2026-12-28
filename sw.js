@@ -1,4 +1,4 @@
-const CACHE = 'xgym-v7';
+const CACHE = 'xgym-v8';
 const CORE = ['./', './index.html', './manifest.json', './icon-xgym.svg'];
 
 self.addEventListener('install', (event) => {
@@ -30,22 +30,22 @@ self.addEventListener('fetch', (event) => {
   const isPage = request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
 
   if (isPage) {
-    // Online: always try the newest published version first, then save it.
-    // Offline: open the saved copy instead of failing.
+    // Abre na hora com a copia salva e atualiza em segundo plano.
+    // Sem copia (primeiro acesso), busca na rede.
     event.respondWith((async () => {
-      try {
-        const response = await fetch(request);
+      const cached = await caches.match('./index.html') || await caches.match('./');
+      const rede = fetch(request).then(async (response) => {
         if (response.ok) {
           const cache = await caches.open(CACHE);
           await cache.put('./index.html', response.clone());
           await cache.put('./', response.clone());
         }
         return response;
-      } catch (error) {
-        const cached = await caches.match('./index.html') || await caches.match('./');
-        if (cached) return cached;
-        throw error;
-      }
+      }).catch(() => null);
+      if (cached) { event.waitUntil(rede); return cached; }
+      const response = await rede;
+      if (response) return response;
+      throw new Error('sem rede e sem copia');
     })());
     return;
   }
