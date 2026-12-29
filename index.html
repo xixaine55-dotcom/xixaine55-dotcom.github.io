@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1e3a"><title>XGYM</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#f2f6fb;color:#12233d;padding-bottom:92px}
 header{background:linear-gradient(180deg,#0b1e3a,#10294e);color:#fff;padding:22px 20px 26px;border-radius:0 0 26px 26px}
+header.compacto{padding:14px 20px}header.compacto .ola{display:none}
 .logo{font-weight:800;letter-spacing:1px;font-size:19px}.logo span{color:#38bdf8}
 .ola{display:flex;align-items:center;gap:12px;margin-top:18px}.avatar{width:48px;height:48px;border-radius:50%;background:#0ea5e9;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
 .ola small{color:#bcd6f5;display:block}.ola b{font-size:20px}
@@ -65,12 +66,22 @@ img[data-g]{background:#e8eff7;min-height:120px}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
 .stat{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 22px #0b1e3a14}.stat b{font-size:30px;display:block}.stat small{color:#5b7290;font-weight:700}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}.cal div{aspect-ratio:1;border-radius:12px;background:#e8eff7;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}.cal .ok{background:#0284c7;color:#fff}.cal .hoje{outline:3px solid #38bdf8}.cal .vazio{background:transparent}
-.med{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.med>div{background:#f2f6fb;border-radius:18px;padding:16px;text-align:center}.med b{font-size:34px;display:block}.med small{letter-spacing:2px;font-weight:800;color:#5b7290}.med span{color:#5b7290;font-weight:700;font-size:14px}
+.med{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.med>div{cursor:pointer;background:#f2f6fb;border-radius:18px;padding:16px;text-align:center}.med b{font-size:34px;display:block}.med small{letter-spacing:2px;font-weight:800;color:#5b7290}.med span{color:#5b7290;font-weight:700;font-size:14px}
 .prog-form{margin-top:12px}.prog-form label{display:block;font-weight:800;margin-top:10px}
 .prog-form input{width:100%;border:2px solid #dbe7f5;border-radius:12px;padding:13px;font-size:18px;text-align:center;margin-top:6px}
 .prog-erro{color:#dc2626;font-weight:700;min-height:20px;margin:8px 0 0}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.trio>div{background:#f2f6fb;border-radius:16px;padding:14px 6px;text-align:center}.trio small{letter-spacing:1px;font-weight:800;color:#5b7290;font-size:12px}.trio b{display:block;font-size:25px;margin-top:4px}
+.barra-peso{background:#e8eff7;border-radius:14px;height:26px;margin:16px 0 8px;overflow:hidden}.barra-peso i{display:block;background:#0284c7;height:100%;border-radius:14px;transition:width .3s ease}
+.peso-txt{text-align:center;font-size:18px;line-height:1.5;margin:8px 0}.peso-ajuda{color:#5b7290;text-align:center;font-weight:700;line-height:1.55}
+.imc-box{background:#f2f6fb;border-radius:16px;padding:16px;margin:14px 0;text-align:center}
+.imc-faixa{position:relative;display:flex;height:18px;border-radius:10px;overflow:visible;margin:20px 0 6px}
+.imc-faixa i{display:block;height:18px}.imc-faixa i:first-child{border-radius:10px 0 0 10px}.imc-faixa i:last-child{border-radius:0 10px 10px 0}
+.imc-marca{position:absolute;top:-7px;width:4px;height:32px;background:#12233d;border-radius:4px;transform:translateX(-2px)}
+.imc-rotulos{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#5b7290}
+.bolinhas{display:flex;gap:10px;justify-content:center;margin:12px 0}.bolinhas i{width:34px;height:34px;border-radius:50%;background:#e8eff7;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}.bolinhas .ok{background:#0284c7;color:#fff}
 </style><script src="https://accounts.google.com/gsi/client" async defer></script><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-xgym.svg"><link rel="icon" href="icon-xgym.svg"></head><body>
-<header><div class="logo">X<span>GYM</span></div><div class="ola"><div class="avatar" id="avatar">?</div><div><small id="dia-semana"></small><b id="ola-nome">Bem-vinda</b></div></div></header>
+<header id="topo"><div class="logo">X<span>GYM</span></div><div class="ola"><div class="avatar" id="avatar">?</div><div><small id="dia-semana"></small><b id="ola-nome">Bem-vinda</b></div></div></header>
 <main id="tela"></main><p class="cred" style="margin:4px 0 26px">Criado por Elislaine Almeida</p>
 <nav id="nav"><div data-aba="inicio"><span>⌂</span>Início</div><div data-aba="treino"><span>▤</span>Treino</div><div data-aba="grupos"><span>▦</span>Grupos</div><div data-aba="progresso"><span>↗</span>Progresso</div><div data-aba="historico"><span>✓</span>Histórico</div></nav>
 <script>
@@ -81,7 +92,7 @@ const hoje=new Date();function diaLocal(d){return d.getFullYear()+'-'+String(d.g
 document.getElementById('dia-semana').textContent=dias[hoje.getDay()];
 const letraHoje=['F','A','B','C','D','E','F'][hoje.getDay()];
 let hist=JSON.parse(localStorage.getItem('ex-hist')||'[]');
-function navAtiva(a){document.querySelectorAll('#nav div').forEach(d=>d.classList.toggle('ativo',d.dataset.aba===a));window.scrollTo(0,0)}
+function navAtiva(a){const topo=document.getElementById('topo');if(topo)topo.classList.toggle('compacto',a==='progresso');document.querySelectorAll('#nav div').forEach(d=>d.classList.toggle('ativo',d.dataset.aba===a));window.scrollTo(0,0)}
 function acha(nome){for(const g in D.dados){const c=D.dados[g].find(x=>x.nome===nome);if(c)return{g,...c}}return null}
 let pesos=JSON.parse(localStorage.getItem('ex-pesos')||'{}');
 function seriesHTML(nome){const salvo=pesos[nome]||[];const esc=nome.replace(/'/g,"\\'");
@@ -194,6 +205,28 @@ function lerJSON(k,f){try{const v=JSON.parse(localStorage.getItem(k)||'null');re
 function pesosCorpo(){return lerJSON('ex-peso-corporal',[]).filter(r=>r&&r.dia&&+r.kg>0).sort((a,b)=>a.dia.localeCompare(b.dia))}
 function medidasSalvas(){return lerJSON('ex-medidas',[]).filter(r=>r&&r.dia).sort((a,b)=>a.dia.localeCompare(b.dia))}
 function metaPeso(){const m=parseFloat(lerJSON('ex-meta-peso',null));return m>0?m:null}
+function alturaSalva(){const a=parseFloat(lerJSON('ex-altura',null));return a>=1&&a<=2.3?a:null}
+function registrarAltura(){const erro=document.getElementById('prog-altura-erro');let a=numDe('prog-altura');
+ if(a>3)a=a/100;
+ if(!(a>=1&&a<=2.3)){erro.textContent='Digita sua altura, ex.: 1,60 ou 160';return}
+ localStorage.setItem('ex-altura',JSON.stringify(Math.round(a*100)/100));agendaSync();progresso()}
+function cardAlturaHTML(atual,meta){
+ const altura=alturaSalva();
+ const aviso='<p style="color:#5b7290;font-size:16px;margin:10px 0 0">⚠️ O índice é só uma referência: ele não separa gordura de músculo. Quem treina pode pesar mais e estar saudável. Por isso o app mostra também cintura, quadril e sua evolução — não só o número da balança.<br><b>Este app não substitui um profissional de saúde ou educação física.</b></p>';
+ const form=`<div class="prog-form oculto" id="form-altura"><label>Sua altura (m ou cm)<input id="prog-altura" type="number" inputmode="decimal" step="0.01" placeholder="Ex.: 1,60 ou 160"></label><p class="prog-erro" id="prog-altura-erro"></p><button class="btn" onclick="registrarAltura()">Salvar altura</button></div>`;
+ if(!altura)return `<div class="imc-box"><div style="font-size:18px"><b>Altura:</b> — m · <b>Índice:</b> —</div><p style="color:#5b7290;font-size:16px">Com sua altura, o app calcula o índice e mostra a faixa de peso saudável pra você.</p>${aviso}</div><button class="btn btn-claro" onclick="mostrarForm('form-altura')">Informar minha altura</button>${form}`;
+ const minSaud=18.5*altura*altura,maxSaud=24.9*altura*altura;
+ let indice='—',marca='',faixaTxt='';
+ if(atual!=null){const imc=atual/(altura*altura);indice=fmtNum(imc);
+  const pos=imc<18.5?Math.max(2,(imc-14)/(18.5-14)*25):imc<25?25+(imc-18.5)/(25-18.5)*35:imc<30?60+(imc-25)/5*25:85+Math.min(13,(imc-30)/10*15);
+  marca=`<span class="imc-marca" style="left:${pos}%"></span>`;
+  faixaTxt=imc<18.5?'abaixo da faixa saudável':imc<25?'dentro da faixa saudável':imc<30?'acima da faixa saudável':'na faixa alta';}
+ const metaTxt=meta==null?'Defina sua meta final pra conferir se ela tá na faixa.':(meta>=minSaud&&meta<=maxSaud?`Sua meta de <b>${fmtNum(meta)} kg</b> tá dentro da faixa ✔`:`Sua meta de <b>${fmtNum(meta)} kg</b> tá fora da faixa saudável pra sua altura — vale conferir com um profissional.`);
+ return `<div class="imc-box"><div style="font-size:18px"><b>Altura:</b> ${altura.toFixed(2).replace('.',',')} m · <b>Índice:</b> ${indice}</div>
+ <div class="imc-faixa"><i style="background:#38bdf8;width:25%"></i><i style="background:#0284c7;width:35%"></i><i style="background:#f59e0b;width:25%"></i><i style="background:#dc2626;width:15%"></i>${marca}</div>
+ <div class="imc-rotulos"><span>Abaixo</span><span>Saudável</span><span>Acima</span><span>Alto</span></div>
+ <p style="font-size:17px;margin:12px 0 0">Pra sua altura, o peso saudável fica entre <b>${Math.round(minSaud)} e ${Math.round(maxSaud)} kg</b>.${faixaTxt?'<br>Hoje você tá <b>'+faixaTxt+'</b>.':''}<br>${metaTxt}</p>${aviso}</div>
+ <button class="btn btn-claro" onclick="mostrarForm('form-altura')">Alterar minha altura</button>${form}`}
 function fmtNum(n){return String(Math.round(n*10)/10).replace('.',',')}
 function seqAtual(c){let seq=0;const d=new Date(hoje);if(!c.has(diaLocal(d)))d.setDate(d.getDate()-1);while(c.has(diaLocal(d))){seq++;d.setDate(d.getDate()-1)}return seq}
 function recordeSeq(c){const dias=[...c].sort();let rec=0,atual=0,ant=null;dias.forEach(dia=>{const d=new Date(dia+'T12:00:00');atual=(ant&&Math.round((d-ant)/864e5)===1)?atual+1:1;rec=Math.max(rec,atual);ant=d});return rec}
@@ -214,16 +247,36 @@ function seqSemanas(acesos){
   while(qualificada(s)){atual++;s=desloca(s,-1)}
  }
  return{atual,recorde:Math.max(recorde,atual)}}
-function graficoPeso(regs,meta){
- if(!regs.length)return '<p style="color:#5b7290;font-weight:700">Nenhum peso registrado ainda. Registra o primeiro e o gráfico aparece aqui.</p>';
- const vals=regs.map(r=>+r.kg);if(meta)vals.push(meta);
- let min=Math.min(...vals),max=Math.max(...vals);if(min===max){min-=1;max+=1}const folga=(max-min)*0.15;min-=folga;max+=folga;
- const X=i=>regs.length===1?160:14+i*(292/(regs.length-1)),Y=v=>78-(v-min)/(max-min)*66;
- const pts=regs.map((r,i)=>X(i).toFixed(1)+','+Y(+r.kg).toFixed(1)).join(' ');
- const linhaMeta=meta?`<line x1="8" x2="312" y1="${Y(meta).toFixed(1)}" y2="${Y(meta).toFixed(1)}" stroke="#38bdf8" stroke-width="3" stroke-dasharray="7 6"/><text x="312" y="${(Y(meta)-5).toFixed(1)}" text-anchor="end" font-size="12" font-weight="700" fill="#0284c7">meta ${fmtNum(meta)} kg</text>`:'';
- const linha=regs.length>1?`<polyline points="${pts}" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:'';
- const pontos=regs.map((r,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(+r.kg).toFixed(1)}" r="${i===regs.length-1?6:4}" fill="${i===regs.length-1?'#38bdf8':'#0284c7'}"/>`).join('');
- return `<svg viewBox="0 0 320 90" width="100%" role="img" aria-label="Gráfico do peso">${linhaMeta}${linha}${pontos}</svg>`}
+function proximaMeta(atual,meta){
+ if(atual==null)return null;
+ if(meta==null)return Math.round((atual-3)*10)/10;
+ if(atual>meta)return Math.max(meta,Math.round((atual-3)*10)/10);
+ if(atual<meta)return Math.min(meta,Math.round((atual+3)*10)/10);
+ return meta}
+function mediaSemanaPeso(regs){
+ const seg=new Date(hoje);seg.setDate(hoje.getDate()-((hoje.getDay()+6)%7));
+ const dom=new Date(seg);dom.setDate(seg.getDate()+6);
+ const daSemana=regs.filter(r=>r.dia>=diaLocal(seg)&&r.dia<=diaLocal(dom));
+ if(!daSemana.length)return null;
+ return{media:daSemana.reduce((s,r)=>s+(+r.kg),0)/daSemana.length,n:daSemana.length}}
+function cardPesoHTML(regs,meta){
+ const inicio=regs[0]?+regs[0].kg:null,atual=regs.length?+regs[regs.length-1].kg:null,prox=proximaMeta(atual,meta);
+ const trio=`<div class="trio"><div><small>INÍCIO</small><b>${inicio==null?'— kg':fmtNum(inicio)+' kg'}</b></div><div><small>ATUAL</small><b>${atual==null?'— kg':fmtNum(atual)+' kg'}</b></div><div><small>PRÓXIMA META</small><b>${prox==null?'— kg':fmtNum(prox)+' kg'}</b></div></div>`;
+ if(atual==null)return trio+'<p class="peso-txt"><b>Registre seu peso para começar.</b></p>';
+ let pct=0;
+ if(meta!=null&&inicio!==meta)pct=Math.max(0,Math.min(100,(inicio-atual)/(inicio-meta)*100));
+ else if(meta!=null&&atual===meta)pct=100;
+ const largura=meta==null?0:(pct>0?Math.max(4,pct):4);
+ let texto;
+ if(meta==null)texto=`<b>Você está em ${fmtNum(atual)} kg.</b><br>Faltam <b>3 kg</b> pra próxima meta (${fmtNum(prox)} kg).<br>Defina sua meta final abaixo.`;
+ else if(atual===meta)texto=`<b>Você está em ${fmtNum(atual)} kg.</b><br>Você chegou na sua meta final 🎉`;
+ else texto=`<b>Você está em ${fmtNum(atual)} kg.</b><br>Faltam <b>${fmtNum(Math.abs(atual-prox))} kg</b> pra próxima meta (${fmtNum(prox)} kg)<br>e <b>${fmtNum(Math.abs(atual-meta))} kg</b> pra meta final (${fmtNum(meta)} kg).`;
+ const media=mediaSemanaPeso(regs);
+ const mediaTxt=media?`<br>Média desta semana: ${fmtNum(media.media)} kg`:'';
+ const evol=regs.length===1?'<br>Registre mais uma vez para ver sua evolução.':'';
+ return trio+`<div class="barra-peso" role="img" aria-label="Progresso até a meta"><i style="width:${largura}%"></i></div>
+ <p class="peso-txt">${texto}${mediaTxt}</p>
+ <p class="peso-ajuda"><b>Como funciona:</b> você se pesa <b>1 vez por semana</b>, de manhã, e toca em Registrar peso. Não precisa pesar todo dia — o peso oscila e isso só confunde.<br><br>O app compara com a próxima meta (3 kg de cada vez). Chegou nela, a próxima muda sozinha${meta!=null?', até os '+fmtNum(meta)+' kg':''}. Você não muda nada lá, só registra o peso da semana.${evol}</p>`}
 function mostrarForm(id){const el=document.getElementById(id);el.classList.toggle('oculto');if(!el.classList.contains('oculto')){const inp=el.querySelector('input');if(inp)inp.focus()}}
 function numDe(id){return parseFloat(String(document.getElementById(id).value).replace(',','.'))}
 function registrarPeso(){const erro=document.getElementById('prog-peso-erro');
@@ -235,13 +288,16 @@ function registrarMeta(){const erro=document.getElementById('prog-meta-erro');
  const kg=numDe('prog-meta');
  if(!(kg>20&&kg<400)){erro.textContent='Digita uma meta válida, ex.: 65';return}
  localStorage.setItem('ex-meta-peso',JSON.stringify(kg));agendaSync();progresso()}
-function registrarMedidas(){const c=numDe('prog-cintura');
- const q=numDe('prog-quadril');
- const erro=document.getElementById('prog-med-erro');
- if(!((c>30&&c<300)||(q>30&&q<300))){erro.textContent='Digita cintura e/ou quadril em cm, ex.: 80';return}
+function mostrarFormMedida(campo){
+ ['cintura','quadril'].forEach(c=>{const el=document.getElementById('form-'+c);if(el)el.classList.toggle('oculto',c!==campo)});
+ const inp=document.getElementById('prog-'+campo);if(inp)inp.focus()}
+function registrarMedida(campo){
+ const v=numDe('prog-'+campo),erro=document.getElementById('prog-'+campo+'-erro');
+ if(!(v>30&&v<300)){erro.textContent='Digita em cm, ex.: '+(campo==='cintura'?'80':'102');return}
  const dia=diaLocal(hoje),regs=medidasSalvas();const atual=regs.find(r=>r.dia===dia)||{dia};
- if(c>30&&c<300)atual.cintura=c;if(q>30&&q<300)atual.quadril=q;
+ atual[campo]=v;
  localStorage.setItem('ex-medidas',JSON.stringify(regs.filter(r=>r.dia!==dia).concat(atual)));agendaSync();progresso()}
+function registrarMedidas(){registrarMedida('cintura')}
 function ultimaMedida(regs,campo){const com=regs.filter(r=>+r[campo]>0);if(!com.length)return{txt:'— cm',dif:''};
  const ult=com[com.length-1],ant=com[com.length-2];let dif='';
  if(ant){const d=+ult[campo]-+ant[campo];dif=d===0?'igual à anterior':(d>0?'+':'−')+fmtNum(Math.abs(d))+' cm da anterior'}
@@ -261,30 +317,30 @@ function progresso(){navAtiva('progresso');
  for(let d=1;d<=nDias;d++){const dia=diaLocal(new Date(ano,mes,d));
   cal+=`<div class="${acesos.has(dia)?'ok':''} ${dia===diaLocal(hoje)?'hoje':''}">${d}</div>`}
  tela.innerHTML=`<div class="sec">Progresso</div>
- <div class="card"><b style="font-size:19px">Seu peso</b><p style="color:#5b7290;margin:6px 0">Registra quando pesar, o gráfico mostra a evolução</p>
- <div style="font-size:40px;font-weight:800">${ultimo?fmtNum(+ultimo.kg)+' kg':'— kg'}</div>
- ${graficoPeso(regs,meta)}
+ <div class="card"><b style="font-size:19px">Seu peso</b>
+  ${cardPesoHTML(regs,meta)}
+ ${cardAlturaHTML(ultimo?+ultimo.kg:null,meta)}
  <button class="btn btn-azul" style="color:#fff" onclick="mostrarForm('form-peso')">Registrar peso de hoje</button>
  <div class="prog-form oculto" id="form-peso"><label>Seu peso hoje (kg)<input id="prog-peso" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="Ex.: 72,5"></label>
  <p class="prog-erro" id="prog-peso-erro"></p><button class="btn" onclick="registrarPeso()">Salvar peso</button></div></div>
- <div class="stats"><div class="stat"><small>TREINOS</small><b>${hist.length}</b><small>concluídos</small></div><div class="stat"><small>CHECK-INS</small><b>${seq}</b><small>sequência atual</small></div><div class="stat"><small>SEMANA</small><b>${semanaFeitos}/5</b><small>treinos feitos</small></div></div>
- <div class="card"><b style="font-size:19px">Medidas</b><p style="color:#5b7290;margin:6px 0">Uma vez por mês, com fita métrica</p>
- <div class="med"><div><small>CINTURA</small><b>${cint.txt}</b><span>${cint.dif}</span></div><div><small>QUADRIL</small><b>${quad.txt}</b><span>${quad.dif}</span></div></div>
- <button class="btn btn-claro" onclick="mostrarForm('form-medidas')">Registrar medidas</button>
- <div class="prog-form oculto" id="form-medidas"><label>Cintura (cm)<input id="prog-cintura" type="number" inputmode="decimal" step="0.5" min="30" max="300" placeholder="Ex.: 80"></label>
- <label>Quadril (cm)<input id="prog-quadril" type="number" inputmode="decimal" step="0.5" min="30" max="300" placeholder="Ex.: 102"></label>
- <p class="prog-erro" id="prog-med-erro"></p><button class="btn" onclick="registrarMedidas()">Salvar medidas</button></div></div>
- <div class="card" style="text-align:center"><small style="letter-spacing:2px;font-weight:800;color:#5b7290">SEQUÊNCIA DE SEMANAS</small>
+ <div class="card"><b style="font-size:19px">Resumo</b>
+  <div class="bolinhas">${[1,2,3,4,5].map(n=>`<i class="${n<=semanaFeitos?'ok':''}">${n<=semanaFeitos?'✓':n}</i>`).join('')}</div>
+  <p style="text-align:center;margin:0"><b>${hist.length}</b> ${hist.length===1?'treino concluído':'treinos concluídos'} · <b>${c.size}</b> ${c.size===1?'check-in':'check-ins'} · semana <b>${semanaFeitos}/5</b><br>Sequência: <b>${seq} ${seq===1?'dia':'dias'}</b> · <b>${sem.atual} ${sem.atual===1?'semana':'semanas'}</b></p></div>
+  <div class="card"><b style="font-size:19px">Medidas</b><p style="color:#5b7290;margin:6px 0">Toque em Cintura ou Quadril para registrar · uma vez por mês, com fita métrica</p>
+  <div class="med"><div onclick="mostrarFormMedida('cintura')" role="button" aria-label="Registrar cintura"><small>CINTURA</small><b>${cint.txt}</b><span>${cint.dif||'toque para registrar'}</span></div><div onclick="mostrarFormMedida('quadril')" role="button" aria-label="Registrar quadril"><small>QUADRIL</small><b>${quad.txt}</b><span>${quad.dif||'toque para registrar'}</span></div></div>
+  <div class="prog-form oculto" id="form-cintura"><label>Cintura (cm)<input id="prog-cintura" type="number" inputmode="decimal" step="0.5" min="30" max="300" placeholder="Ex.: 80"></label><p class="prog-erro" id="prog-cintura-erro"></p><button class="btn" onclick="registrarMedida('cintura')">Salvar cintura</button></div>
+  <div class="prog-form oculto" id="form-quadril"><label>Quadril (cm)<input id="prog-quadril" type="number" inputmode="decimal" step="0.5" min="30" max="300" placeholder="Ex.: 102"></label><p class="prog-erro" id="prog-quadril-erro"></p><button class="btn" onclick="registrarMedida('quadril')">Salvar quadril</button></div></div>
+  <div class="card" style="text-align:center"><small style="letter-spacing:2px;font-weight:800;color:#5b7290">SEQUÊNCIA DE SEMANAS</small>
  <div style="font-size:52px;font-weight:800;color:#0284c7">${sem.atual} ${sem.atual===1?'semana':'semanas'}</div>
  <p style="color:#5b7290;margin:0">Semana conta com pelo menos 3 dias de treino ou check-in.<br>Recorde: ${sem.recorde} ${sem.recorde===1?'semana':'semanas'} · esta semana: ${semanaFeitos} de 5 treinos</p></div>
  <div class="card"><b style="font-size:19px">${meses[mes]}</b><p style="color:#5b7290;margin:6px 0">Dias acesos = check-in ou treino · recorde de sequência: ${rec} ${rec===1?'dia':'dias'}</p>
  <div class="cal">${cal}</div></div>
- <div class="card"><b style="font-size:19px">Meta de peso</b><p style="color:#5b7290;margin:6px 0">${meta?'Sua meta: <b>'+fmtNum(meta)+' kg</b> — a linha tracejada aparece no gráfico':'Você escolhe onde quer chegar, a linha aparece no gráfico'}</p>
+ <div class="card"><b style="font-size:19px">Meta de peso</b><p style="color:#5b7290;margin:6px 0">${meta?'Sua meta: <b>'+fmtNum(meta)+' kg</b> — a barrinha mostra o quanto falta':'Você escolhe onde quer chegar; a próxima meta é calculada sozinha, de 3 em 3 kg'}</p>
  <button class="btn btn-claro" onclick="mostrarForm('form-meta')">${meta?'Alterar meta':'Definir meta'}</button>
  <div class="prog-form oculto" id="form-meta"><label>Meta (kg)<input id="prog-meta" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="Ex.: 65"></label>
  <p class="prog-erro" id="prog-meta-erro"></p><button class="btn" onclick="registrarMeta()">Salvar meta</button></div></div>
 `}
-function historico(){navAtiva('historico');tela.innerHTML=`<div class="sec">Treinos feitos</div><div class="card" style="padding:14px 18px"><b>Backup no Google:</b> ${syncStatus}${syncToken?'':'<button class="btn btn-azul" style="color:#fff" onclick="viaGoogle=true;iniciarSync();setTimeout(historico,3000)">Salvar no Google</button>'}</div><div class="card"><b style="font-size:19px">Backup em arquivo</b><p style="color:#5b7290">Salva um arquivo com check-ins, histórico, pesos, progresso, medidas e meta. Pra restaurar, escolhe esse arquivo — ele junta com o que já tem, sem apagar nada.</p><button class="btn btn-azul" style="color:#fff" onclick="salvarBackupArquivo()">⬇ Salvar backup em arquivo</button><button class="btn btn-claro" onclick="document.getElementById('arquivo-backup').click()">⬆ Restaurar backup</button><input type="file" id="arquivo-backup" accept=".json,application/json" style="display:none" onchange="restaurarBackupArquivo(this)"><p id="backup-msg" style="font-weight:700"></p></div>`+(hist.length?hist.map(h=>`<div class="hist"><div><b>Treino ${h.letra} · ${h.nome}</b><br><small style="color:#5b7290">${h.dia.split('-').reverse().join('/')}</small></div><b style="color:#0284c7">✓</b></div>`).join('')+'<button class="btn btn-claro" onclick="sair()">Sair da conta</button>':'<div class="card">Nenhum treino concluído ainda. Quando concluir, fica guardado aqui.</div><button class="btn btn-claro" onclick="sair()">Sair da conta</button>')}
+function historico(){navAtiva('historico');tela.innerHTML=`<div class="sec">Treinos feitos</div><div class="card" style="padding:14px 18px"><b>Backup no Google:</b> ${syncStatus}${syncToken?'':'<button class="btn btn-azul" style="color:#fff" onclick="viaGoogle=true;iniciarSync();setTimeout(historico,3000)">Salvar no Google</button>'}</div><div class="card"><b style="font-size:19px">Backup em arquivo</b><p style="color:#5b7290">Salva um arquivo com check-ins, histórico, pesos, progresso, medidas, meta e altura. Pra restaurar, escolhe esse arquivo — ele junta com o que já tem, sem apagar nada.</p><button class="btn btn-azul" style="color:#fff" onclick="salvarBackupArquivo()">⬇ Salvar backup em arquivo</button><button class="btn btn-claro" onclick="document.getElementById('arquivo-backup').click()">⬆ Restaurar backup</button><input type="file" id="arquivo-backup" accept=".json,application/json" style="display:none" onchange="restaurarBackupArquivo(this)"><p id="backup-msg" style="font-weight:700"></p></div>`+(hist.length?hist.map(h=>`<div class="hist"><div><b>Treino ${h.letra} · ${h.nome}</b><br><small style="color:#5b7290">${h.dia.split('-').reverse().join('/')}</small></div><b style="color:#0284c7">✓</b></div>`).join('')+'<button class="btn btn-claro" onclick="sair()">Sair da conta</button>':'<div class="card">Nenhum treino concluído ainda. Quando concluir, fica guardado aqui.</div><button class="btn btn-claro" onclick="sair()">Sair da conta</button>')}
 document.querySelectorAll('#nav div').forEach(d=>d.onclick=()=>({inicio,treino,grupos,progresso,historico}[d.dataset.aba])());
 function telaLogin(){navAtiva('inicio');document.getElementById('ola-nome').textContent='Bem-vinda';document.getElementById('avatar').textContent='?';tela.innerHTML=`<div class="azul" style="text-align:center;padding:30px 20px"><small>XGYM</small><h2>Bem-vinda</h2><p>Entre pra guardar seu treino e histórico</p></div>
 <div class="card"><button class="btn" style="background:#fff;color:#12233d;border:2px solid #dbe7f5" onclick="entrarGmail()"><b style="color:#ea4335">G</b> Continuar com Gmail</button>
@@ -296,7 +352,7 @@ function telaLogin(){navAtiva('inicio');document.getElementById('ola-nome').text
 <button class="btn btn-claro" onclick="entrar()">Já tenho conta · Entrar</button>
 <p id="lg-erro" style="color:#dc2626;font-weight:700"></p></div>`}
 let syncToken=null,syncFileId=null,syncTimer=null,syncStatus='Salvo no celular',viaGoogle=false;
-function dadosLocais(){return{'ex-hist':JSON.parse(localStorage.getItem('ex-hist')||'[]'),'ex-pesos':JSON.parse(localStorage.getItem('ex-pesos')||'{}'),'ex-checkin':checkins(),'ex-peso-corporal':pesosCorpo(),'ex-medidas':medidasSalvas(),'ex-meta-peso':metaPeso()}}
+function dadosLocais(){return{'ex-hist':JSON.parse(localStorage.getItem('ex-hist')||'[]'),'ex-pesos':JSON.parse(localStorage.getItem('ex-pesos')||'{}'),'ex-checkin':checkins(),'ex-peso-corporal':pesosCorpo(),'ex-medidas':medidasSalvas(),'ex-meta-peso':metaPeso(),'ex-altura':alturaSalva()}}
 function mesclaDados(local,remoto){remoto=remoto||{};
  const check=[...new Set([...(local['ex-checkin']||[]),...(remoto['ex-checkin']||[])])].sort();
  const histMap={};[...(remoto['ex-hist']||[]),...(local['ex-hist']||[])].forEach(h=>{if(h&&h.dia&&h.letra)histMap[h.dia+'|'+h.letra]=h});
@@ -306,18 +362,20 @@ function mesclaDados(local,remoto){remoto=remoto||{};
   const maxPeso=x=>Math.max(0,...x.map(s=>parseFloat(s&&s.peso)||0));
   pesosM[n]=(a.length>b.length||(a.length===b.length&&maxPeso(a)>=maxPeso(b)))?a:b});
  const uniaoDia=(a,b)=>{const m={};[...(b||[]),...(a||[])].forEach(r=>{if(r&&r.dia)m[r.dia]=r});return Object.values(m).sort((x,y)=>x.dia.localeCompare(y.dia))};
- const metaM=(local['ex-meta-peso']!=null?local['ex-meta-peso']:remoto['ex-meta-peso']);
- return{'ex-hist':histM,'ex-pesos':pesosM,'ex-checkin':check,'ex-peso-corporal':uniaoDia(local['ex-peso-corporal'],remoto['ex-peso-corporal']),'ex-medidas':uniaoDia(local['ex-medidas'],remoto['ex-medidas']),'ex-meta-peso':(metaM==null?null:+metaM)}}
-function aplicaDados(d){hist=d['ex-hist'];pesos=d['ex-pesos'];localStorage.setItem('ex-hist',JSON.stringify(hist));localStorage.setItem('ex-pesos',JSON.stringify(pesos));localStorage.setItem('ex-checkin',JSON.stringify(d['ex-checkin']));localStorage.setItem('ex-peso-corporal',JSON.stringify(d['ex-peso-corporal']||[]));localStorage.setItem('ex-medidas',JSON.stringify(d['ex-medidas']||[]));if(d['ex-meta-peso']==null)localStorage.removeItem('ex-meta-peso');else localStorage.setItem('ex-meta-peso',JSON.stringify(d['ex-meta-peso']))}
+ const metaM=(local['ex-meta-peso']!=null?local['ex-meta-peso']:remoto['ex-meta-peso']);const alturaM=(local['ex-altura']!=null?local['ex-altura']:remoto['ex-altura']);
+ return{'ex-hist':histM,'ex-pesos':pesosM,'ex-checkin':check,'ex-peso-corporal':uniaoDia(local['ex-peso-corporal'],remoto['ex-peso-corporal']),'ex-medidas':uniaoDia(local['ex-medidas'],remoto['ex-medidas']),'ex-meta-peso':(metaM==null?null:+metaM),'ex-altura':(alturaM==null?null:+alturaM)}}
+function aplicaDados(d){hist=d['ex-hist'];pesos=d['ex-pesos'];localStorage.setItem('ex-hist',JSON.stringify(hist));localStorage.setItem('ex-pesos',JSON.stringify(pesos));localStorage.setItem('ex-checkin',JSON.stringify(d['ex-checkin']));localStorage.setItem('ex-peso-corporal',JSON.stringify(d['ex-peso-corporal']||[]));localStorage.setItem('ex-medidas',JSON.stringify(d['ex-medidas']||[]));if(d['ex-meta-peso']==null)localStorage.removeItem('ex-meta-peso');else localStorage.setItem('ex-meta-peso',JSON.stringify(d['ex-meta-peso']));if(d['ex-altura']==null)localStorage.removeItem('ex-altura');else localStorage.setItem('ex-altura',JSON.stringify(d['ex-altura']))}
 function salvarBackupArquivo(){try{const blob=new Blob([JSON.stringify(dadosLocais(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='xgym-backup-'+diaLocal(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msgBackup('Backup salvo em arquivo ✓','#0284c7')}catch(e){msgBackup('Não consegui salvar o arquivo. Tenta de novo.','#dc2626')}}
 function msgBackup(txt,cor){const el=document.getElementById('backup-msg');if(el){el.textContent=txt;el.style.color=cor}}
 function backupValido(d){if(!d||typeof d!=='object'||Array.isArray(d))return false;const arr=['ex-hist','ex-checkin','ex-peso-corporal','ex-medidas'];let achou=false;
  for(const k of arr){if(k in d){achou=true;if(!Array.isArray(d[k]))return false}}
  if('ex-pesos' in d){achou=true;if(!d['ex-pesos']||typeof d['ex-pesos']!=='object'||Array.isArray(d['ex-pesos']))return false;for(const n in d['ex-pesos'])if(!Array.isArray(d['ex-pesos'][n]))return false}
  if('ex-meta-peso' in d){achou=true;if(d['ex-meta-peso']!=null&&!isFinite(+d['ex-meta-peso']))return false}
+ if('ex-altura' in d){achou=true;if(d['ex-altura']!=null&&!(+d['ex-altura']>=1&&+d['ex-altura']<=2.3))return false}
  return achou}
 async function restaurarBackupArquivo(input){const arq=input.files&&input.files[0];input.value='';if(!arq)return;
  try{const d=JSON.parse(await arq.text());if(!backupValido(d))throw new Error('invalido');
+  if(!confirm('Importar este backup?\n\nEle será juntado com seus registros atuais, sem apagar nada. Toque OK para importar ou Cancelar para desistir.')){msgBackup('Importação cancelada. Nada foi alterado.','#42597a');return}
   aplicaDados(mesclaDados(dadosLocais(),d));agendaSync();historico();msgBackup('Backup restaurado ✓ Seus registros foram juntados, nada foi apagado.','#0284c7')}
  catch(e){msgBackup('Arquivo inválido. Escolhe um backup do XGYM (.json). Nada foi apagado.','#dc2626')}}
 function agendaSync(){if(!syncToken)return;syncStatus='Salvando…';clearTimeout(syncTimer);syncTimer=setTimeout(sobeBackup,2000)}
