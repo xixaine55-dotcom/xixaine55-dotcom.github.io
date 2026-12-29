@@ -29,30 +29,20 @@ main{padding:18px 16px;max-width:640px;margin:auto}
 .sub button.ativo{background:#0284c7;color:#fff}
 nav{position:fixed;left:0;right:0;bottom:0;background:#0b1e3a;color:#bcd6f5;display:flex;justify-content:space-around;padding:12px 0 calc(14px + env(safe-area-inset-bottom));font-size:13px;text-align:center;z-index:9}
 nav div{cursor:pointer;padding:0 4px;flex:1}nav span{display:block;font-size:21px;margin-bottom:2px}nav .ativo{color:#38bdf8;font-weight:800}
-
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{border:2px solid #dbe7f5;background:#fff;color:#12233d;border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;cursor:pointer}
 .chip.on{background:#0284c7;border-color:#0284c7;color:#fff}
 .fsec{font-weight:800;margin-top:18px;font-size:16px}
-
-.series{margin-top:14px}.serie{display:flex;gap:8px;align-items:center;margin-top:8px}
-.serie input{width:86px;border:2px solid #dbe7f5;border-radius:12px;padding:11px;font-size:16px;text-align:center}
-.serie button{border:0;border-radius:12px;padding:12px 16px;font-weight:800;background:#e8eff7;color:#12233d}
-.serie button.feita{background:#16a34a;color:#fff}
 #timer{position:fixed;right:14px;bottom:110px;background:#0b1e3a;color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 14px 34px #0b1e3a55;z-index:10;text-align:center}
 #timer b{font-size:30px;display:block;font-variant-numeric:tabular-nums}
 #timer button{border:0;background:#0284c7;color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;margin:6px 2px 0}
-
 .car-top{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 12px;font-weight:800}
 .car-bar{height:8px;background:#dbe7f5;border-radius:99px;overflow:hidden;margin-bottom:14px}
-.car-bar i{display:block;height:100%;background:#0284c7;border-radius:99px;transition:width .25s}
-.car-nav{display:flex;gap:10px;margin-top:14px}
-.car-nav button{flex:1}
+.car-bar i{display:block;height:100%;background:#0284c7;border-radius:99px}
 .car-dots{text-align:center;margin-top:12px;letter-spacing:5px;color:#b6c6da;font-size:13px}
 .car-dots b{color:#0284c7}
-
 .car-wrap{max-width:520px;margin:0 auto;padding-bottom:120px}
-.car-card{background:#fff;border-radius:24px;padding:16px;box-shadow:0 10px 30px #0b1e3a14}
+.car-card{background:#fff;border-radius:24px;padding:16px;box-shadow:0 10px 30px #0b1e3a14;animation:entra .22s ease-out}
 .car-card h3{font-size:23px;line-height:1.2;margin:0}
 .car-card img{width:100%;aspect-ratio:640/373;object-fit:cover;border-radius:16px;display:block}
 .car-tab{width:100%;border-collapse:collapse;margin-top:12px}
@@ -65,16 +55,13 @@ nav div{cursor:pointer;padding:0 4px;flex:1}nav span{display:block;font-size:21p
 .car-navfix button{flex:1;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:900}
 .cred{text-align:center;color:#42597a;font-size:13px;letter-spacing:.4px;margin-top:30px}.oculto{display:none}
 .hist{display:flex;justify-content:space-between;background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 6px 22px #0b1e3a10}
-.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.catcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 22px #0b1e3a14;cursor:pointer}.catcard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block}.cattx{padding:12px 14px 14px}.cattx b{display:block;font-size:17px}.cattx span{color:#5b7290;font-size:14px}.chiprow{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}.chiprow .chip{flex:0 0 auto;margin:0}/*fluidez-xgym*/
-main{animation:entra .22s ease-out}
+.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.catcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 22px #0b1e3a14;cursor:pointer}.catcard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block}.cattx{padding:12px 14px 14px}.cattx b{display:block;font-size:17px}.cattx span{color:#5b7290;font-size:14px}.chiprow{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}.chiprow .chip{flex:0 0 auto;margin:0}main{animation:entra .22s ease-out}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.car-card{animation:entra .22s ease-out}
 button,.chip,.catcard,.gcard,.linha{transition:transform .12s ease,opacity .12s ease;-webkit-tap-highlight-color:transparent}
 button:active,.chip:active,.catcard:active,.gcard:active,.linha:active{transform:scale(.97);opacity:.9}
 img[data-g]{background:#e8eff7;min-height:120px}
 .car-bar i{transition:width .3s ease}
 .checkin{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 22px #0b1e3a14;margin-top:14px}.checkin h3{margin:0 0 4px;font-size:19px}.checkin p{margin:0;color:#5b7290}.dias{display:flex;justify-content:space-between;text-align:center;color:#5b7290;font-size:13px;font-weight:700;margin-top:14px}.dias i{display:flex;width:42px;height:42px;border-radius:50%;background:#e8eff7;align-items:center;justify-content:center;font-style:normal;margin-top:6px;color:#12233d;font-size:15px}.dias .ok i{background:#0284c7;color:#fff;font-weight:800}.dias .hoje i{outline:3px solid #38bdf8}
-
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
 .stat{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 22px #0b1e3a14}.stat b{font-size:30px;display:block}.stat small{color:#5b7290;font-weight:700}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}.cal div{aspect-ratio:1;border-radius:12px;background:#e8eff7;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}.cal .ok{background:#0284c7;color:#fff}.cal .hoje{outline:3px solid #38bdf8}.cal .vazio{background:transparent}
@@ -97,7 +84,6 @@ const letraHoje=['F','A','B','C','D','E','F'][hoje.getDay()];
 let hist=JSON.parse(localStorage.getItem('ex-hist')||'[]');
 function navAtiva(a){document.querySelectorAll('#nav div').forEach(d=>d.classList.toggle('ativo',d.dataset.aba===a));window.scrollTo(0,0)}
 function acha(nome){for(const g in D.dados){const c=D.dados[g].find(x=>x.nome===nome);if(c)return{g,...c}}return null}
-
 let pesos=JSON.parse(localStorage.getItem('ex-pesos')||'{}');
 function seriesHTML(nome){const salvo=pesos[nome]||[];const esc=nome.replace(/'/g,"\\'");
  let h='<table class="car-tab"><tr><th>Série</th><th>kg</th><th>reps</th><th></th></tr>';
@@ -112,9 +98,7 @@ function descanso(seg){let box=document.getElementById('timer');if(!box){box=doc
  const mostra=()=>{box.innerHTML=`<small>DESCANSO</small><b>${Math.floor(resta/60)}:${String(resta%60).padStart(2,'0')}</b><button onclick="descanso(60)">60s</button><button onclick="descanso(90)">90s</button><button onclick="paraTimer()">✕</button>`};
  mostra();timerInt=setInterval(()=>{resta--;if(resta<=0){paraTimer();navigator.vibrate&&navigator.vibrate([200,100,200]);alert('Descanso acabou. Próxima série!')}else mostra()},1000)}
 function paraTimer(){clearInterval(timerInt);document.getElementById('timer')?.remove()}
-
 function cardEx(c,i){return `<div class="ex"><h3>${i+1}. ${c.nome}</h3><span class="pega">Pega: ${c.pega}</span><img loading="lazy" decoding="async" data-g="${c.g}" data-n="${c.nome}" alt="${c.nome}"><p>${c.txt}</p>${seriesHTML(c.nome)}<button class="btn btn-claro" onclick="trocar('${c.g}','${c.nome.replace(/'/g,"\\'")}')">⇄ Trocar exercício</button></div>`}
-const CATFOTOS=[];
 const CATS=['Ganhar músculo','Perda de peso','HIIT, Cardio','Força','Alongar','Yoga'];const CATSUB=['129 exercícios','25 exercícios','6 exercícios','21 exercícios','6 exercícios','6 poses'];
 function abrirCategoria(cat){navAtiva('inicio');let res=[];
  if(cat==='HIIT, Cardio')res=D.dados.hiit.map(c=>({g:'hiit',...c}));
@@ -123,9 +107,9 @@ function abrirCategoria(cat){navAtiva('inicio');let res=[];
  else for(const g in D.dados){if(['hiit','alongar','yoga'].includes(g))continue;D.dados[g].forEach(c=>{const t=tagsDe(g,c);if(cat==='Ganhar músculo'&&t.includes('Hipertrofia'))res.push({g,...c});if(cat==='Perda de peso'&&t.includes('Emagrecimento'))res.push({g,...c});if(cat==='Força'&&t.includes('Força'))res.push({g,...c})})}
  tela.innerHTML=`<div class="sec">${cat} · ${res.length} exercícios</div><button class="btn btn-claro" onclick="inicio()">‹ Voltar</button>`+res.slice(0,30).map(cardEx).join('')+(res.length>30?'<div class="card">Mostrando 30 de '+res.length+'. Usa a busca em Grupos pra achar o resto.</div>':'');window.scrollTo(0,0)}
 function chipCat(ch){if(ch==='Corpo inteiro'){sel=new Set(['Corpo Todo (Full Body)']);filtros();aplicarFiltros()}else if(ch==='Academia'){sel=new Set(['Academia Completa']);filtros();aplicarFiltros()}else if(ch==='Halteres'){sel=new Set(['Apenas Halteres']);filtros();aplicarFiltros()}else if(ch==='HIIT e cardio')abrirCategoria('HIIT, Cardio');else if(ch==='Alongamento')abrirCategoria('Alongar');else abrirCategoria(ch)}
-function checkins(){try{return JSON.parse(localStorage.getItem('ex-checkin')||'[]')}catch(e){return[]}}
+function checkins(){return lerJSON('ex-checkin',[])}
 function fazerCheckin(){const c=checkins();const dia=diaLocal(hoje);if(!c.includes(dia)){c.push(dia);localStorage.setItem('ex-checkin',JSON.stringify(c));agendaSync()}inicio()}
-function cardCheckin(){const c=new Set(checkins());const dia=diaLocal(hoje);let seq=0;const d=new Date(hoje);if(!c.has(dia))d.setDate(d.getDate()-1);while(c.has(diaLocal(d))){seq++;d.setDate(d.getDate()-1)}
+function cardCheckin(){const c=new Set(checkins());const dia=diaLocal(hoje);const seq=seqAtual(c);
  const dias=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'].map((n,i)=>{const dt=new Date(hoje);dt.setDate(hoje.getDate()-((hoje.getDay()+6)%7)+i);const ok=c.has(diaLocal(dt));const hj=diaLocal(dt)===dia;return `<div class="${ok?'ok':''} ${hj?'hoje':''}">${n}<i>${ok?'✓':dt.getDate()}</i></div>`}).join('');
  return `<div class="checkin"><h3>Check-in de hoje</h3><p>Sequência: <b>${seq} ${seq===1?'dia':'dias'}</b></p><div class="dias">${dias}</div>${c.has(dia)?'<button class="btn btn-claro" disabled>Check-in feito hoje ✓</button>':'<button class="btn btn-azul" style="color:#fff" onclick="fazerCheckin()">✓ Fazer check-in</button>'}</div>`}
 function inicio(){navAtiva('inicio');const conta=JSON.parse(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta')||'{}');if(conta.nome){document.getElementById('ola-nome').textContent='Olá, '+conta.nome;document.getElementById('avatar').textContent=conta.nome[0].toUpperCase()}const L=letraHoje;const feitos=new Set(hist.map(h=>h.dia));
@@ -137,7 +121,6 @@ function inicio(){navAtiva('inicio');const conta=JSON.parse(localStorage.getItem
  <div class="card">💧 <b>Beba água e descanse sempre</b><br><span style="color:#5b7290">Água durante o treino e descanso entre as séries fazem parte do resultado.</span></div>
  <p class="cred">Criado por Elislaine Almeida</p>`}
 function treino(){navAtiva('treino');tela.innerHTML=`<div class="sec">Minha ficha A–F</div>`+Object.keys(FICHA).map(L=>`<div class="linha" onclick="iniciarTreino('${L}')"><div class="letra">${L}</div><div><b>${FICHA[L][0]}</b><small>${FICHA[L][1]} · ${D.ficha[L].length} exercícios</small></div><div class="seta">›</div></div>`).join('')}
-
 let carL=null,carI=0;
 function iniciarTreino(L){carL=L;carI=0;carrossel()}
 function carrossel(){localStorage.setItem('ex-treino-aberto',JSON.stringify({L:carL,i:carI,dia:diaLocal(new Date())}));navAtiva('treino');const lista=D.ficha[carL].map(acha).filter(Boolean);const c=lista[carI];
@@ -160,7 +143,6 @@ function abrirFicha(L){navAtiva('treino');const lista=D.ficha[L].map(acha).filte
  tela.innerHTML=`<div class="azul"><small>TREINO ${L} · ${FICHA[L][1].toUpperCase()}</small><h2>${FICHA[L][0]}</h2><p>${lista.length} exercícios</p><button class="btn" onclick="iniciarTreino('${L}')">▶ Iniciar em carrossel</button></div>`+lista.map(cardEx).join('')+`<button class="btn btn-azul" onclick="concluir('${L}')">✓ Concluir treino</button>`}
 function concluir(L){localStorage.removeItem('ex-treino-aberto');const _c=checkins();if(!_c.includes(diaLocal(hoje))){_c.push(diaLocal(hoje));localStorage.setItem('ex-checkin',JSON.stringify(_c))}const dia=diaLocal(hoje);if(!hist.some(h=>h.dia===dia&&h.letra===L)){hist.unshift({dia,letra:L,nome:FICHA[L][0]});localStorage.setItem('ex-hist',JSON.stringify(hist))}agendaSync();
  tela.innerHTML=`<div class="azul" style="text-align:center;padding:34px 20px"><h2>Parabéns, Elis!</h2><p>Treino ${L} · ${FICHA[L][0]} concluído</p><button class="btn" onclick="inicio()">Voltar ao início</button></div>`;navAtiva('inicio')}
-
 const FILTROS={
 'Objetivos principais':['Hipertrofia','Emagrecimento','Definição Muscular','Recomposição Corporal','Força','Resistência Muscular','Condicionamento Físico','Adaptação / Iniciante','Saúde e Bem-estar','Performance Esportiva'],
 'Grupos musculares / foco':['Corpo Todo (Full Body)','Superiores','Inferiores','Peito','Costas','Ombros','Bíceps','Tríceps','Antebraços','Abdômen','Lombar / Core','Quadríceps','Posterior de Coxa','Glúteos','Adutores','Abdutores','Panturrilhas'],
@@ -198,7 +180,6 @@ function aplicarFiltros(){const q=(document.getElementById('busca-f')?.value||''
   if(q&&!c.nome.toLowerCase().includes(q))return;
   if([...sel].every(o=>t.includes(o)))res.push({g,...c})});
  document.getElementById('res-f').innerHTML=`<div class="sec">${res.length} exercício(s)${sel.size?' · '+sel.size+' filtro(s)':''}</div>`+(res.length?res.slice(0,30).map(cardEx).join('')+(res.length>30?'<div class="card">Mostrando 30 de '+res.length+'. Refina o filtro pra ver o resto.</div>':''):'<div class="card">Nenhum exercício com essa combinação. Tira um filtro.</div>')}
-
 function grupos(){navAtiva('grupos');tela.innerHTML=`<div class="sec">Grupamentos</div><input class="busca" placeholder="Buscar exercício" oninput="buscar(this.value)"><button class="btn btn-azul" onclick="filtros()">Filtros: objetivo, músculo, nível…</button><div id="lista-grupos"><div class="grid">${D.grupos.map(([g,n])=>`<div class="gcard" onclick="abrirGrupo('${g}')"><b>${n}</b><span>${D.dados[g].length} exercícios</span></div>`).join('')}</div></div>`}
 function buscar(q){q=q.toLowerCase().trim();const box=document.getElementById('lista-grupos');if(!q){grupos();return}
  let res=[];for(const g in D.dados)D.dados[g].forEach(c=>{if(c.nome.toLowerCase().includes(q))res.push({g,...c})});
@@ -210,8 +191,6 @@ function abrirGrupo(g,parte){navAtiva('grupos');const nome=D.grupos.find(x=>x[0]
 function trocar(g,atual,noCarrossel){const opcoes=D.dados[g].filter(c=>c.nome!==atual).slice(0,3);
  tela.innerHTML=`<div class="sec">Trocar exercício</div><p style="color:#5b7290">Sai: <s>${atual}</s> · opções do mesmo músculo:</p>`+opcoes.map((c,i)=>cardEx({g,...c},i)+(noCarrossel?`<button class="btn btn-azul" style="color:#fff" onclick="aplicarTroca('${c.nome.replace(/'/g,"\'")}')">Usar este no treino</button>`:'')) .join('')+`<button class="btn btn-claro" onclick="${noCarrossel?'carrossel()':`abrirGrupo('${g}')`}">Voltar</button>`;navAtiva(noCarrossel?'treino':'grupos')}
 function aplicarTroca(nome){if(carL!=null)D.ficha[carL][carI]=nome;carrossel()}
-
-/*aba-progresso*/
 function lerJSON(k,f){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?f:v}catch(e){return f}}
 function pesosCorpo(){return lerJSON('ex-peso-corporal',[]).filter(r=>r&&r.dia&&+r.kg>0).sort((a,b)=>a.dia.localeCompare(b.dia))}
 function medidasSalvas(){return lerJSON('ex-medidas',[]).filter(r=>r&&r.dia).sort((a,b)=>a.dia.localeCompare(b.dia))}
@@ -230,17 +209,18 @@ function graficoPeso(regs,meta){
  const pontos=regs.map((r,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(+r.kg).toFixed(1)}" r="${i===regs.length-1?6:4}" fill="${i===regs.length-1?'#38bdf8':'#0284c7'}"/>`).join('');
  return `<svg viewBox="0 0 320 90" width="100%" role="img" aria-label="Gráfico do peso">${linhaMeta}${linha}${pontos}</svg>`}
 function mostrarForm(id){const el=document.getElementById(id);el.classList.toggle('oculto');if(!el.classList.contains('oculto')){const inp=el.querySelector('input');if(inp)inp.focus()}}
-function registrarPeso(){const inp=document.getElementById('prog-peso'),erro=document.getElementById('prog-peso-erro');
- const kg=parseFloat(String(inp.value).replace(',','.'));
+function numDe(id){return parseFloat(String(document.getElementById(id).value).replace(',','.'))}
+function registrarPeso(){const erro=document.getElementById('prog-peso-erro');
+ const kg=numDe('prog-peso');
  if(!(kg>20&&kg<400)){erro.textContent='Digita um peso válido, ex.: 72,5';return}
  const regs=pesosCorpo().filter(r=>r.dia!==diaLocal(hoje));regs.push({dia:diaLocal(hoje),kg});
  localStorage.setItem('ex-peso-corporal',JSON.stringify(regs));agendaSync();progresso()}
-function registrarMeta(){const inp=document.getElementById('prog-meta'),erro=document.getElementById('prog-meta-erro');
- const kg=parseFloat(String(inp.value).replace(',','.'));
+function registrarMeta(){const erro=document.getElementById('prog-meta-erro');
+ const kg=numDe('prog-meta');
  if(!(kg>20&&kg<400)){erro.textContent='Digita uma meta válida, ex.: 65';return}
  localStorage.setItem('ex-meta-peso',JSON.stringify(kg));agendaSync();progresso()}
-function registrarMedidas(){const c=parseFloat(String(document.getElementById('prog-cintura').value).replace(',','.'));
- const q=parseFloat(String(document.getElementById('prog-quadril').value).replace(',','.'));
+function registrarMedidas(){const c=numDe('prog-cintura');
+ const q=numDe('prog-quadril');
  const erro=document.getElementById('prog-med-erro');
  if(!((c>30&&c<300)||(q>30&&q<300))){erro.textContent='Digita cintura e/ou quadril em cm, ex.: 80';return}
  const dia=diaLocal(hoje),regs=medidasSalvas();const atual=regs.find(r=>r.dia===dia)||{dia};
@@ -284,10 +264,8 @@ function progresso(){navAtiva('progresso');
  <div class="prog-form oculto" id="form-meta"><label>Meta (kg)<input id="prog-meta" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="Ex.: 65"></label>
  <p class="prog-erro" id="prog-meta-erro"></p><button class="btn" onclick="registrarMeta()">Salvar meta</button></div></div>
  <p class="cred">Criado por Elislaine Almeida</p>`}
-
-function historico(){navAtiva('historico');const conta=JSON.parse(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta')||'{}');tela.innerHTML=`<div class="sec">Treinos feitos</div><div class="card" style="padding:14px 18px"><b>Backup no Google:</b> ${syncStatus}${syncToken?'':'<button class="btn btn-azul" style="color:#fff" onclick="viaGoogle=true;iniciarSync();setTimeout(historico,3000)">Salvar no Google</button>'}</div>`+(hist.length?hist.map(h=>`<div class="hist"><div><b>Treino ${h.letra} · ${h.nome}</b><br><small style="color:#5b7290">${h.dia.split('-').reverse().join('/')}</small></div><b style="color:#0284c7">✓</b></div>`).join('')+'<button class="btn btn-claro" onclick="sair()">Sair da conta</button>':'<div class="card">Nenhum treino concluído ainda. Quando concluir, fica guardado aqui.</div><button class="btn btn-claro" onclick="sair()">Sair da conta</button>')}
+function historico(){navAtiva('historico');tela.innerHTML=`<div class="sec">Treinos feitos</div><div class="card" style="padding:14px 18px"><b>Backup no Google:</b> ${syncStatus}${syncToken?'':'<button class="btn btn-azul" style="color:#fff" onclick="viaGoogle=true;iniciarSync();setTimeout(historico,3000)">Salvar no Google</button>'}</div>`+(hist.length?hist.map(h=>`<div class="hist"><div><b>Treino ${h.letra} · ${h.nome}</b><br><small style="color:#5b7290">${h.dia.split('-').reverse().join('/')}</small></div><b style="color:#0284c7">✓</b></div>`).join('')+'<button class="btn btn-claro" onclick="sair()">Sair da conta</button>':'<div class="card">Nenhum treino concluído ainda. Quando concluir, fica guardado aqui.</div><button class="btn btn-claro" onclick="sair()">Sair da conta</button>')}
 document.querySelectorAll('#nav div').forEach(d=>d.onclick=()=>({inicio,treino,grupos,progresso,historico}[d.dataset.aba])());
-
 function telaLogin(){navAtiva('inicio');document.getElementById('ola-nome').textContent='Bem-vinda';document.getElementById('avatar').textContent='?';tela.innerHTML=`<div class="azul" style="text-align:center;padding:30px 20px"><small>XGYM</small><h2>Bem-vinda</h2><p>Entre pra guardar seu treino e histórico</p></div>
 <div class="card"><button class="btn" style="background:#fff;color:#12233d;border:2px solid #dbe7f5" onclick="entrarGmail()"><b style="color:#ea4335">G</b> Continuar com Gmail</button>
 <div style="text-align:center;color:#8aa3bd;margin:16px 0">ou</div>
@@ -297,8 +275,6 @@ function telaLogin(){navAtiva('inicio');document.getElementById('ola-nome').text
 <label style="display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:700"><input type="checkbox" id="lg-lembrar" checked style="width:22px;height:22px"> Manter conectado neste celular</label><button class="btn btn-azul" onclick="cadastrar()">Criar conta</button>
 <button class="btn btn-claro" onclick="entrar()">Já tenho conta · Entrar</button>
 <p id="lg-erro" style="color:#dc2626;font-weight:700"></p></div>`}
-
-/*sync-google-drive*/
 let syncToken=null,syncFileId=null,syncTimer=null,syncStatus='Salvo no celular',viaGoogle=false;
 function dadosLocais(){return{'ex-hist':JSON.parse(localStorage.getItem('ex-hist')||'[]'),'ex-pesos':JSON.parse(localStorage.getItem('ex-pesos')||'{}'),'ex-checkin':checkins(),'ex-peso-corporal':pesosCorpo(),'ex-medidas':medidasSalvas(),'ex-meta-peso':metaPeso()}}
 function mesclaDados(local,remoto){remoto=remoto||{};
@@ -339,12 +315,10 @@ function cadastrar(){const n=document.getElementById('lg-nome').value.trim(),e=d
 function entrar(){const e=document.getElementById('lg-email').value.trim(),s=document.getElementById('lg-senha').value,c=JSON.parse(localStorage.getItem('ex-cadastro')||'null');
  if(c&&c.e===e&&c.s===btoa(unescape(encodeURIComponent(s))))salvaConta(c.n,c.e);else document.getElementById('lg-erro').textContent='Conta não encontrada. Cria sua conta primeiro.'}
 function sair(){localStorage.removeItem('ex-conta');sessionStorage.removeItem('ex-conta');telaLogin()}
-
 const IMG_CARREGADOS={};
 function carregaImgs(g){if(window['IMG_'+g])return Promise.resolve();if(IMG_CARREGADOS[g])return IMG_CARREGADOS[g];
  IMG_CARREGADOS[g]=new Promise(res=>{const s=document.createElement('script');s.src='img/'+g+'.js';s.onload=res;s.onerror=()=>{delete IMG_CARREGADOS[g];res()};document.head.appendChild(s)});return IMG_CARREGADOS[g]}
 function hidrataImgs(){document.querySelectorAll('img[data-g]:not([src])').forEach(async im=>{const g=im.dataset.g;await carregaImgs(g);const banco=window['IMG_'+g];if(banco&&banco[im.dataset.n])im.src=banco[im.dataset.n]})}
 new MutationObserver(()=>hidrataImgs()).observe(document.getElementById('tela'),{childList:true,subtree:true});
-
 if(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta'))try{const aberto=JSON.parse(localStorage.getItem('ex-treino-aberto')||'null');if(aberto&&aberto.dia===diaLocal(new Date())&&D.ficha[aberto.L]){carL=aberto.L;carI=Math.min(aberto.i,D.ficha[aberto.L].length-1);carrossel()}else inicio()}catch(e){inicio()}else{telaLogin();if(location.search.includes('gmail=1')){document.getElementById('lg-email').focus();document.getElementById('lg-erro').textContent='Confirma seu Gmail aqui e toca em Criar conta.'}}
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
