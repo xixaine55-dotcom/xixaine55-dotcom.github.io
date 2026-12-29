@@ -321,4 +321,36 @@ function carregaImgs(g){if(window['IMG_'+g])return Promise.resolve();if(IMG_CARR
 function hidrataImgs(){document.querySelectorAll('img[data-g]:not([src])').forEach(async im=>{const g=im.dataset.g;await carregaImgs(g);const banco=window['IMG_'+g];if(banco&&banco[im.dataset.n])im.src=banco[im.dataset.n]})}
 new MutationObserver(()=>hidrataImgs()).observe(document.getElementById('tela'),{childList:true,subtree:true});
 if(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta'))try{const aberto=JSON.parse(localStorage.getItem('ex-treino-aberto')||'null');if(aberto&&aberto.dia===diaLocal(new Date())&&D.ficha[aberto.L]){carL=aberto.L;carI=Math.min(aberto.i,D.ficha[aberto.L].length-1);carrossel()}else inicio()}catch(e){inicio()}else{telaLogin();if(location.search.includes('gmail=1')){document.getElementById('lg-email').focus();document.getElementById('lg-erro').textContent='Confirma seu Gmail aqui e toca em Criar conta.'}}
-</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
+</script><script>
+if('serviceWorker' in navigator){
+  let recarregando=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(recarregando)return;recarregando=true;location.reload();
+  });
+  function avisoNovaVersao(worker){
+    if(document.getElementById('aviso-versao'))return;
+    const d=document.createElement('div');d.id='aviso-versao';
+    d.style.cssText='position:fixed;left:12px;right:12px;bottom:86px;z-index:99;background:#0b1e3a;color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 26px #0b1e3a55;font-size:15px;font-weight:700';
+    d.innerHTML='<span style="flex:1">Nova versão disponível</span>';
+    const b=document.createElement('button');b.textContent='Atualizar';
+    b.style.cssText='background:#0284c7;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:800';
+    b.onclick=()=>{b.textContent='Atualizando…';worker.postMessage('SKIP_WAITING')};
+    const x=document.createElement('button');x.textContent='Depois';x.setAttribute('aria-label','Depois');
+    x.style.cssText='background:transparent;color:#bcd6f5;border:0;font-size:15px;font-weight:700;padding:12px 4px';
+    x.onclick=()=>d.remove();
+    d.appendChild(b);d.appendChild(x);document.body.appendChild(d);
+  }
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    if(reg.waiting&&navigator.serviceWorker.controller)avisoNovaVersao(reg.waiting);
+    reg.addEventListener('updatefound',()=>{
+      const novo=reg.installing;if(!novo)return;
+      novo.addEventListener('statechange',()=>{
+        if(novo.state==='installed'&&navigator.serviceWorker.controller)avisoNovaVersao(novo);
+      });
+    });
+    const checar=()=>reg.update().catch(()=>{});
+    checar();setInterval(checar,60*60*1000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)checar()});
+  }).catch(()=>{});
+}
+</script></body></html>

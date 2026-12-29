@@ -1,17 +1,27 @@
-const CACHE = 'xgym-v8';
-const CORE = ['./', './index.html', './manifest.json', './icon-xgym.svg'];
+const CACHE = 'xgym-v9';
+const PRECACHE = ["./", "./index.html", "./manifest.json", "./icon-xgym.svg", "./img/adutores.js", "./img/alongar.js", "./img/biceps.js", "./img/categorias.js", "./img/costas.js", "./img/gluteos.js", "./img/hiit.js", "./img/ombro.js", "./img/panturrilha.js", "./img/peito.js", "./img/posteriores.js", "./img/quadriceps.js", "./img/triceps.js", "./img/yoga.js"];
 
+// Instalacao: baixa e guarda TUDO (pagina, manifest, icone e as 14
+// fotos de grupamento) pra qualquer tela abrir sem internet.
+// Nao chama skipWaiting sozinho: a versao nova espera a Elis tocar
+// em Atualizar (ou a proxima abertura), sem recarregar no meio do treino.
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await Promise.all(CORE.map(async (url) => {
+    await Promise.all(PRECACHE.map(async (url) => {
       const response = await fetch(new Request(url, { cache: 'reload' }));
       if (response.ok) await cache.put(url, response);
     }));
-    await self.skipWaiting();
   })());
 });
 
+// Pagina tocou em Atualizar: ativa a versao nova.
+self.addEventListener('message', (event) => {
+  if (event.data === 'SKIP_WAITING') self.skipWaiting();
+});
+
+// Ativacao: apaga caches antigos, mantem so o atual.
+// Registros (localStorage ex-*) nao sao tocados aqui nem em lugar nenhum.
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
@@ -23,15 +33,11 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
-
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-
   const isPage = request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
-
   if (isPage) {
     // Abre na hora com a copia salva e atualiza em segundo plano.
-    // Sem copia (primeiro acesso), busca na rede.
     event.respondWith((async () => {
       const cached = await caches.match('./index.html') || await caches.match('./');
       const rede = fetch(request).then(async (response) => {
@@ -49,9 +55,10 @@ self.addEventListener('fetch', (event) => {
     })());
     return;
   }
-
+  // Fotos e arquivos: cache primeiro (precache na instalacao),
+  // rede so se faltar; offline serve o guardado.
   event.respondWith((async () => {
-    const cached = await caches.match(request);
+    const cached = await caches.match(request, { ignoreSearch: true });
     if (cached) return cached;
     const response = await fetch(request);
     if (response.ok) {
