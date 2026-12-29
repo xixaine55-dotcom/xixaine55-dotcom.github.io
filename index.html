@@ -198,6 +198,23 @@ function metaPeso(){const m=parseFloat(lerJSON('ex-meta-peso',null));return m>0?
 function fmtNum(n){return String(Math.round(n*10)/10).replace('.',',')}
 function seqAtual(c){let seq=0;const d=new Date(hoje);if(!c.has(diaLocal(d)))d.setDate(d.getDate()-1);while(c.has(diaLocal(d))){seq++;d.setDate(d.getDate()-1)}return seq}
 function recordeSeq(c){const dias=[...c].sort();let rec=0,atual=0,ant=null;dias.forEach(dia=>{const d=new Date(dia+'T12:00:00');atual=(ant&&Math.round((d-ant)/864e5)===1)?atual+1:1;rec=Math.max(rec,atual);ant=d});return rec}
+function seqSemanas(acesos){
+ const segDe=d=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-((x.getDay()+6)%7));return diaLocal(x)};
+ const porSemana={};acesos.forEach(dia=>{const s=segDe(dia);(porSemana[s]=porSemana[s]||new Set()).add(dia)});
+ const qualificada=s=>(porSemana[s]?.size||0)>=3;
+ const segAtual=segDe(diaLocal(hoje));
+ const desloca=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+7*n);return diaLocal(d)};
+ let recorde=0,corrida=0,ant=null;
+ Object.keys(porSemana).filter(qualificada).sort().forEach(s=>{
+  corrida=(ant&&desloca(ant,1)===s)?corrida+1:1;recorde=Math.max(recorde,corrida);ant=s});
+ const ativosAtual=porSemana[segAtual]?.size||0;
+ const restantes=7-((hoje.getDay()+6)%7); // hoje ate domingo
+ let atual=0;
+ if(qualificada(segAtual)||ativosAtual+restantes>=3){
+  atual=1;let s=desloca(segAtual,-1);
+  while(qualificada(s)){atual++;s=desloca(s,-1)}
+ }
+ return{atual,recorde:Math.max(recorde,atual)}}
 function graficoPeso(regs,meta){
  if(!regs.length)return '<p style="color:#5b7290;font-weight:700">Nenhum peso registrado ainda. Registra o primeiro e o gráfico aparece aqui.</p>';
  const vals=regs.map(r=>+r.kg);if(meta)vals.push(meta);
@@ -236,6 +253,7 @@ function progresso(){navAtiva('progresso');
  const seg=new Date(hoje);seg.setDate(hoje.getDate()-((hoje.getDay()+6)%7));
  const diasSemana=new Set();for(let i=0;i<5;i++){const dt=new Date(seg);dt.setDate(seg.getDate()+i);diasSemana.add(diaLocal(dt))}
  const semanaFeitos=new Set(hist.filter(h=>diasSemana.has(h.dia)).map(h=>h.dia)).size;
+ const sem=seqSemanas(new Set([...c,...hist.map(h=>h.dia)]));
  const meds=medidasSalvas(),cint=ultimaMedida(meds,'cintura'),quad=ultimaMedida(meds,'quadril');
  const meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
  const ano=hoje.getFullYear(),mes=hoje.getMonth(),nDias=new Date(ano,mes+1,0).getDate();
@@ -257,6 +275,9 @@ function progresso(){navAtiva('progresso');
  <div class="prog-form oculto" id="form-medidas"><label>Cintura (cm)<input id="prog-cintura" type="number" inputmode="decimal" step="0.5" min="30" max="300" placeholder="Ex.: 80"></label>
  <label>Quadril (cm)<input id="prog-quadril" type="number" inputmode="decimal" step="0.5" min="30" max="300" placeholder="Ex.: 102"></label>
  <p class="prog-erro" id="prog-med-erro"></p><button class="btn" onclick="registrarMedidas()">Salvar medidas</button></div></div>
+ <div class="card" style="text-align:center"><small style="letter-spacing:2px;font-weight:800;color:#5b7290">SEQUÊNCIA DE SEMANAS</small>
+ <div style="font-size:52px;font-weight:800;color:#0284c7">${sem.atual} ${sem.atual===1?'semana':'semanas'}</div>
+ <p style="color:#5b7290;margin:0">Semana conta com pelo menos 3 dias de treino ou check-in.<br>Recorde: ${sem.recorde} ${sem.recorde===1?'semana':'semanas'} · esta semana: ${semanaFeitos} de 5 treinos</p></div>
  <div class="card"><b style="font-size:19px">${meses[mes]}</b><p style="color:#5b7290;margin:6px 0">Dias acesos = check-in ou treino · recorde de sequência: ${rec} ${rec===1?'dia':'dias'}</p>
  <div class="cal">${cal}</div></div>
  <div class="card"><b style="font-size:19px">Meta de peso</b><p style="color:#5b7290;margin:6px 0">${meta?'Sua meta: <b>'+fmtNum(meta)+' kg</b> — a linha tracejada aparece no gráfico':'Você escolhe onde quer chegar, a linha aparece no gráfico'}</p>
