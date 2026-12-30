@@ -1,4 +1,4 @@
-const CACHE = 'xgym-v13';
+const CACHE = 'xgym-v14';
 const PRECACHE = ["./", "./index.html", "./manifest.json", "./icon-xgym.svg", "./img/adutores.js", "./img/alongar.js", "./img/biceps.js", "./img/categorias.js", "./img/costas.js", "./img/gluteos.js", "./img/hiit.js", "./img/ombro.js", "./img/panturrilha.js", "./img/peito.js", "./img/posteriores.js", "./img/quadriceps.js", "./img/triceps.js", "./img/yoga.js"];
 
 // Instalacao: baixa e guarda TUDO (pagina, manifest, icone e as 14
