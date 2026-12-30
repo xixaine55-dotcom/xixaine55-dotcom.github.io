@@ -128,12 +128,14 @@ let hist=JSON.parse(localStorage.getItem('ex-hist')||'[]');
 function navAtiva(a){const topo=document.getElementById('topo');if(topo)topo.classList.toggle('compacto',a==='progresso');document.querySelectorAll('#nav div').forEach(d=>d.classList.toggle('ativo',d.dataset.aba===a));window.scrollTo(0,0)}
 function acha(nome){for(const g in D.dados){const c=D.dados[g].find(x=>x.nome===nome);if(c)return{g,...c}}return null}
 let pesos=JSON.parse(localStorage.getItem('ex-pesos')||'{}');
+function feitaHoje(v){return !!(v&&v.feita&&v.feitaDia===diaLocal(new Date()))}
+function limpaFeitasAntigas(p){const out={};for(const n in (p||{})){out[n]=(p[n]||[]).map(s=>{if(!s||typeof s!=='object')return s;const c={...s};if(!feitaHoje(c)){c.feita=false;delete c.feitaDia}return c})}return out}
 function seriesHTML(nome){const salvo=pesos[nome]||[];const esc=nome.replace(/'/g,"\\'");
  let h='<table class="car-tab"><tr><th>Série</th><th>kg</th><th>reps</th><th></th></tr>';
- for(let i=0;i<4;i++){const v=salvo[i]||{};h+=`<tr><td><b>${i+1}</b></td><td><input type="number" inputmode="decimal" placeholder="kg" value="${v.kg||''}" onchange="salvaSerie('${esc}',${i},'kg',this.value)"></td><td><input type="number" inputmode="numeric" placeholder="reps" value="${v.reps||''}" onchange="salvaSerie('${esc}',${i},'reps',this.value)"></td><td><button class="car-check ${v.feita?'feita':''}" onclick="marcaSerie(this,'${esc}',${i})">✓</button></td></tr>`}
+ for(let i=0;i<4;i++){const v=salvo[i]||{};h+=`<tr><td><b>${i+1}</b></td><td><input type="number" inputmode="decimal" placeholder="kg" value="${v.kg||''}" onchange="salvaSerie('${esc}',${i},'kg',this.value)"></td><td><input type="number" inputmode="numeric" placeholder="reps" value="${v.reps||''}" onchange="salvaSerie('${esc}',${i},'reps',this.value)"></td><td><button class="car-check ${feitaHoje(v)?'feita':''}" onclick="marcaSerie(this,'${esc}',${i})">✓</button></td></tr>`}
  return h+'</table>'}
 function salvaSerie(nome,i,campo,valor){pesos[nome]=pesos[nome]||[];pesos[nome][i]=pesos[nome][i]||{};pesos[nome][i][campo]=valor;localStorage.setItem('ex-pesos',JSON.stringify(pesos));agendaSync()}
-function marcaSerie(btn,nome,i){pesos[nome]=pesos[nome]||[];pesos[nome][i]=pesos[nome][i]||{};pesos[nome][i].feita=!pesos[nome][i].feita;localStorage.setItem('ex-pesos',JSON.stringify(pesos));agendaSync();
+function marcaSerie(btn,nome,i){pesos[nome]=pesos[nome]||[];pesos[nome][i]=pesos[nome][i]||{};const _hj=diaLocal(new Date());const _era=feitaHoje(pesos[nome][i]);pesos[nome][i].feita=!_era;if(pesos[nome][i].feita)pesos[nome][i].feitaDia=_hj;else delete pesos[nome][i].feitaDia;localStorage.setItem('ex-pesos',JSON.stringify(pesos));agendaSync();
  btn.classList.toggle('feita',pesos[nome][i].feita);btn.textContent='✓';if(pesos[nome][i].feita)descanso(90)}
 let timerInt=null;
 function descanso(seg){let box=document.getElementById('timer');if(!box){box=document.createElement('div');box.id='timer';document.body.appendChild(box)}
@@ -172,7 +174,7 @@ function carrossel(){localStorage.setItem('ex-treino-aberto',JSON.stringify({L:c
  <div class="car-card" id="car-card"><h3>${carI+1}. ${c.nome}</h3><span class="badge">Pega: ${c.pega}</span>
  <img loading="lazy" decoding="async" data-g="${c.g}" data-n="${c.nome}" alt="${c.nome}">
  <p>${c.txt}</p>${seriesHTML(c.nome)}
- <button class="btn btn-claro" onclick="trocar('${c.nome.replace(/'/g,"\\'")}')">⇄ Trocar exercício</button></div>
+ <button class="btn btn-claro" onclick="trocar('${c.g}','${c.nome.replace(/'/g,"\\'")}',true)">⇄ Trocar exercício</button></div>
  <div class="car-dots">${lista.map((_,i)=>i===carI?'<b>●</b>':'●').join('')}</div>
  <button class="btn btn-claro" onclick="abrirFicha('${carL}')">Ver lista completa</button></div>
  <div class="car-navfix"><button class="btn-claro" ${carI===0?'disabled style="opacity:.4"':''} onclick="carI--;carrossel()">‹ Anterior</button>
@@ -184,7 +186,7 @@ function carrossel(){localStorage.setItem('ex-treino-aberto',JSON.stringify({L:c
  window.scrollTo(0,0)}
 function abrirFicha(L){navAtiva('treino');const lista=D.ficha[L].map(acha).filter(Boolean);
  tela.innerHTML=`<div class="azul"><small>TREINO ${L} · ${FICHA[L][1].toUpperCase()}</small><h2>${FICHA[L][0]}</h2><p>${lista.length} exercícios</p><button class="btn" onclick="iniciarTreino('${L}')">▶ Iniciar em carrossel</button></div>`+lista.map(cardEx).join('')+`<button class="btn btn-azul" onclick="concluir('${L}')">✓ Concluir treino</button>`}
-function concluir(L){localStorage.removeItem('ex-treino-aberto');const _c=checkins();if(!_c.includes(diaLocal(hoje))){_c.push(diaLocal(hoje));localStorage.setItem('ex-checkin',JSON.stringify(_c))}const dia=diaLocal(hoje);if(!hist.some(h=>h.dia===dia&&h.letra===L)){hist.unshift({dia,letra:L,nome:FICHA[L][0]});localStorage.setItem('ex-hist',JSON.stringify(hist))}agendaSync();
+function concluir(L){localStorage.removeItem('ex-treino-aberto');(D.ficha[L]||[]).forEach(n=>{if(pesos[n])pesos[n].forEach(s=>{if(s){s.feita=false;delete s.feitaDia}})});localStorage.setItem('ex-pesos',JSON.stringify(pesos));const _c=checkins();if(!_c.includes(diaLocal(hoje))){_c.push(diaLocal(hoje));localStorage.setItem('ex-checkin',JSON.stringify(_c))}const dia=diaLocal(hoje);if(!hist.some(h=>h.dia===dia&&h.letra===L)){hist.unshift({dia,letra:L,nome:FICHA[L][0]});localStorage.setItem('ex-hist',JSON.stringify(hist))}agendaSync();
  tela.innerHTML=`<div class="azul" style="text-align:center;padding:34px 20px"><h2>Parabéns, Elis!</h2><p>Treino ${L} · ${FICHA[L][0]} concluído</p><button class="btn" onclick="inicio()">Voltar ao início</button></div>`;navAtiva('inicio')}
 const FILTROS={
 'Objetivos principais':['Hipertrofia','Emagrecimento','Definição Muscular','Recomposição Corporal','Força','Resistência Muscular','Condicionamento Físico','Adaptação / Iniciante','Saúde e Bem-estar','Performance Esportiva'],
@@ -402,8 +404,8 @@ function mesclaDados(local,remoto){remoto=remoto||{};
   pesosM[n]=(a.length>b.length||(a.length===b.length&&maxPeso(a)>=maxPeso(b)))?a:b});
  const uniaoDia=(a,b)=>{const m={};[...(b||[]),...(a||[])].forEach(r=>{if(r&&r.dia)m[r.dia]=r});return Object.values(m).sort((x,y)=>x.dia.localeCompare(y.dia))};
  const metaM=(local['ex-meta-peso']!=null?local['ex-meta-peso']:remoto['ex-meta-peso']);const alturaM=(local['ex-altura']!=null?local['ex-altura']:remoto['ex-altura']);
- return{'ex-hist':histM,'ex-pesos':pesosM,'ex-checkin':check,'ex-peso-corporal':uniaoDia(local['ex-peso-corporal'],remoto['ex-peso-corporal']),'ex-medidas':uniaoDia(local['ex-medidas'],remoto['ex-medidas']),'ex-meta-peso':(metaM==null?null:+metaM),'ex-altura':(alturaM==null?null:+alturaM)}}
-function aplicaDados(d){hist=d['ex-hist'];pesos=d['ex-pesos'];localStorage.setItem('ex-hist',JSON.stringify(hist));localStorage.setItem('ex-pesos',JSON.stringify(pesos));localStorage.setItem('ex-checkin',JSON.stringify(d['ex-checkin']));localStorage.setItem('ex-peso-corporal',JSON.stringify(d['ex-peso-corporal']||[]));localStorage.setItem('ex-medidas',JSON.stringify(d['ex-medidas']||[]));if(d['ex-meta-peso']==null)localStorage.removeItem('ex-meta-peso');else localStorage.setItem('ex-meta-peso',JSON.stringify(d['ex-meta-peso']));if(d['ex-altura']==null)localStorage.removeItem('ex-altura');else localStorage.setItem('ex-altura',JSON.stringify(d['ex-altura']))}
+ return{'ex-hist':histM,'ex-pesos':limpaFeitasAntigas(pesosM),'ex-checkin':check,'ex-peso-corporal':uniaoDia(local['ex-peso-corporal'],remoto['ex-peso-corporal']),'ex-medidas':uniaoDia(local['ex-medidas'],remoto['ex-medidas']),'ex-meta-peso':(metaM==null?null:+metaM),'ex-altura':(alturaM==null?null:+alturaM)}}
+function aplicaDados(d){hist=d['ex-hist'];pesos=limpaFeitasAntigas(d['ex-pesos']);localStorage.setItem('ex-hist',JSON.stringify(hist));localStorage.setItem('ex-pesos',JSON.stringify(pesos));localStorage.setItem('ex-checkin',JSON.stringify(d['ex-checkin']));localStorage.setItem('ex-peso-corporal',JSON.stringify(d['ex-peso-corporal']||[]));localStorage.setItem('ex-medidas',JSON.stringify(d['ex-medidas']||[]));if(d['ex-meta-peso']==null)localStorage.removeItem('ex-meta-peso');else localStorage.setItem('ex-meta-peso',JSON.stringify(d['ex-meta-peso']));if(d['ex-altura']==null)localStorage.removeItem('ex-altura');else localStorage.setItem('ex-altura',JSON.stringify(d['ex-altura']))}
 function salvarBackupArquivo(){try{const blob=new Blob([JSON.stringify(dadosLocais(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='xgym-backup-'+diaLocal(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msgBackup('Backup salvo em arquivo ✓','#0284c7')}catch(e){msgBackup('Não consegui salvar o arquivo. Tenta de novo.','#dc2626')}}
 function msgBackup(txt,cor){const el=document.getElementById('backup-msg');if(el){el.textContent=txt;el.style.color=cor}}
 function backupValido(d){if(!d||typeof d!=='object'||Array.isArray(d))return false;const arr=['ex-hist','ex-checkin','ex-peso-corporal','ex-medidas'];let achou=false;
