@@ -1,4 +1,4 @@
-const CACHE = 'xgym-v32';
+const CACHE = 'xgym-v33';
 const PRECACHE = ["./", "./index.html", "./manifest.json", "./icon-xgym.svg", "./img/adutores.js", "./img/alongar.js", "./img/biceps.js", "./img/categorias.js", "./img/costas.js", "./img/gluteos.js", "./img/hiit.js", "./img/ombro.js", "./img/panturrilha.js", "./img/peito.js", "./img/posteriores.js", "./img/quadriceps.js", "./img/triceps.js", "./img/yoga.js"];
 
 // Instalacao: baixa e guarda TUDO (pagina, manifest, icone e as 14
@@ -35,7 +35,10 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  const isPage = request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+  const isPage = url.pathname === '/' || url.pathname === '/index.html';
+  // Outras pastas do mesmo site (ex.: /receitas/, /acheipromoxi/) nao sao do XGYM:
+  // nao intercepta, senao a copia offline do XGYM e sobrescrita pela outra pagina.
+  if (!isPage && request.mode === 'navigate') return;
   if (isPage) {
     // Abre na hora com a copia salva e atualiza em segundo plano.
     event.respondWith((async () => {
