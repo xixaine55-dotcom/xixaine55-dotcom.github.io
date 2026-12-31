@@ -220,6 +220,94 @@ body.print-preview .bottom-nav,body.print-preview .sheet,body.print-preview .she
 .card-body .source{font-size:max(15px,calc(var(--reader) - 3px));color:var(--muted)}
 .card-body .source strong{color:var(--green-800)}
 .card-body .source a{color:var(--green-800);font-weight:700;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+
+/* Tablet e computador: a tela grande é aproveitada de verdade,
+   sem faixa estreita no meio e sem parecer celular esticado.
+   Tudo em @media screen para a impressão continuar igual. */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* Celular grande / tablet pequeno: finalidades sem apertar */
+@media screen and (min-width:641px) and (max-width:767px){
+ .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Tablet: 768px a 1099px — cards em 2 colunas */
+@media screen and (min-width:768px){
+ .wrap{max-width:1020px;padding:26px 30px 0}
+ .cover{padding:58px 52px 50px;border-radius:30px}
+ .cover h1{font-size:clamp(54px,7.5vw,70px);max-width:840px}
+ .cover p{max-width:860px}
+ .cover .quote{max-width:880px}
+ .warn{padding:36px 40px;border-radius:22px}
+ .warn h2{font-size:36px}
+ .warn p{max-width:none}
+ .tools{padding:22px 24px;border-radius:22px}
+ #busca{font-size:18px;padding:15px 18px}
+ .clear-btn{min-height:56px;padding:10px 20px;font-size:16px}
+ .quick-title{font-size:16px;margin:18px 2px 10px}
+ .quick-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+ .quick-grid .chip{min-height:56px;font-size:17px;padding:10px 6px}
+ .theme{margin:44px 0;scroll-margin-top:20px}
+ .theme-head{padding:34px 38px;border-radius:24px}
+ .theme-head h2{font-size:clamp(38px,5vw,46px)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .card header{padding:20px 20px 15px}
+ .card-body{padding:20px}
+ .bottom-nav{width:min(640px,calc(100% - 40px))}
+ .nav-btn{font-size:14px}
+ .sheet{width:min(700px,100%)}
+ .sheet-head{padding:22px 26px 10px}
+ .sheet-head h2{font-size:30px}
+ .sheet-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;padding:6px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .chapter-row{min-height:56px}
+ .ch-name{font-size:18px}
+}
+
+/* Computador: 1100px ou mais — cards em 3 colunas, largura ampla,
+   navegação vira barra superior discreta e capítulos viram janela central */
+@media screen and (min-width:1100px){
+ body{padding-top:94px;padding-bottom:48px}
+ body.print-preview{padding-top:0;padding-bottom:0}
+ .wrap{max-width:1460px;padding:8px 42px 0}
+ .cover{padding:68px 68px 58px;border-radius:32px;margin-top:6px}
+ .cover h1{font-size:78px;max-width:980px;margin-bottom:22px}
+ .cover p{max-width:940px}
+ .cover .creator{margin-top:26px;padding-top:22px}
+ .cover .creator strong{font-size:30px}
+ .cover .quote{max-width:980px;margin-top:24px}
+ .stats{margin:30px 0 16px}
+ .stats span{padding:10px 18px}
+ .warn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;padding:40px 46px;margin-top:30px}
+ .warn h2{grid-column:1/-1;font-size:40px;margin-bottom:18px}
+ .warn p{margin-bottom:14px}
+ .tools{padding:26px 30px;margin-top:22px}
+ #busca-area{scroll-margin-top:104px}
+ #busca{font-size:19px;padding:16px 20px}
+ .quick-grid{gap:12px}
+ .quick-grid .chip{min-height:58px;font-size:18px;border-radius:14px}
+ .toolbar-row{margin-top:16px;padding-top:14px}
+ .theme{margin:52px 0;scroll-margin-top:104px}
+ .theme-head{padding:38px 44px;margin-bottom:24px}
+ .theme-head h2{font-size:50px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+ .card{border-radius:20px}
+ .card h3{font-size:calc(var(--reader) + 5px)}
+ footer{margin-top:56px}
+ .bottom-nav{top:16px;bottom:auto;width:min(760px,calc(100% - 48px));border-radius:999px;padding:6px}
+ .nav-btn{flex-direction:row;justify-content:center;gap:9px;min-height:50px;border-radius:999px;font-size:16px;padding:8px 10px}
+ .nav-btn svg{width:22px;height:22px;flex:0 0 auto}
+ .sheet{top:50%;bottom:auto;width:min(920px,calc(100% - 56px));max-height:88dvh;border:1px solid var(--line);border-radius:26px;transform:translate(-50%,-50%);animation:none}
+ .sheet-head{padding:26px 32px 12px}
+ .sheet-head h2{font-size:34px}
+ .sheet-list{column-gap:26px;padding:8px 24px 26px}
+ .chapter-row{min-height:60px;padding:13px 10px}
+}
+
+/* Tela bem grande: respiro maior, sem esticar os cards além da leitura */
+@media screen and (min-width:1680px){
+ .wrap{max-width:1560px;padding-left:56px;padding-right:56px}
+ .grid{gap:26px}
+}
 </style></head><body>
 <a class="skip-link" href="#busca-area">Ir para a busca</a>
 <div id="print-bar" hidden><p>Versão limpa para imprimir, sem a busca e sem os botões das receitas. Para imprimir ou salvar em PDF, use o menu do navegador ou do aparelho.</p><div class="print-actions"><button type="button" id="print-back">Voltar</button></div></div>
