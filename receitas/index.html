@@ -2,6 +2,11 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0f2e1f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Receitas">
 <link rel="icon" href="data:,">
 <title>Receitas dos comentários — remédios naturais relatados</title>
 <meta name="description" content="541 receitas caseiras: 507 relatadas nos comentários do reel de @brunotalkss e 34 de fontes oficiais (ANVISA, Ministério da Saúde, UFSM, Secretaria de Saúde de Jundiaí), organizadas por tema. Não é recomendação médica.">
@@ -308,7 +313,26 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
  .wrap{max-width:1560px;padding-left:56px;padding-right:56px}
  .grid{gap:26px}
 }
-</style></head><body>
+
+/* Site app: botão de instalação discreto na capa.
+   Fica escondido até o navegador oferecer a instalação
+   (beforeinstallprompt) ou ser iPhone/iPad no Safari. */
+.install-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.install-row[hidden],.install-btn[hidden],.install-hint[hidden]{display:none}
+.install-btn{display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:16px;font-weight:800;line-height:1.25;color:var(--green-950);background:var(--gold-pale);border:1.5px solid var(--gold-pale);border-radius:999px;padding:12px 20px;min-height:50px;cursor:pointer}
+.install-btn:hover{background:#fff3cf}
+.install-btn svg{width:20px;height:20px;flex:0 0 auto}
+.install-hint{font-size:16px;line-height:1.45;color:#e9f2e4;margin:0;max-width:640px}
+.install-hint strong{color:var(--gold-pale)}
+.install-close{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(214,178,94,.6);background:transparent;color:#e9f2e4;font-size:16px;cursor:pointer}
+.install-close:hover{color:#fff}
+body.print-preview .install-row{display:none!important}
+@media print{.install-row{display:none!important}}
+</style><link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-receitas.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-receitas.svg">
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</head><body>
 <a class="skip-link" href="#busca-area">Ir para a busca</a>
 <div id="print-bar" hidden><p>Versão limpa para imprimir, sem a busca e sem os botões das receitas. Para imprimir ou salvar em PDF, use o menu do navegador ou do aparelho.</p><div class="print-actions"><button type="button" id="print-back">Voltar</button></div></div>
 <main class="wrap">
@@ -319,7 +343,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 <p class="creator">Página criada e organizada por<br><strong>Elislaine Almeida</strong> · <a href="https://www.instagram.com/xixaine/" target="_blank" rel="noopener">@xixaine</a></p>
 <p class="quote">“Qual foi o remédio natural mais maluco que você já tentou e que realmente funcionou?”</p>
 <div class="stats"><span>541 receitas</span><span>507 relatos dos comentários</span><span>34 de fontes oficiais</span><span>2.925 comentários lidos</span><span>11 temas</span></div>
-<p class="note">Só o necessário: finalidade, receita, preparo, quem relatou — ou a fonte oficial, com link — e alerta onde precisa.</p></header>
+<p class="note">Só o necessário: finalidade, receita, preparo, quem relatou — ou a fonte oficial, com link — e alerta onde precisa.</p><div class="install-row" id="install-row" hidden><button type="button" class="install-btn" id="install-btn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span>Instalar app</span></button><p class="install-hint" id="install-hint" hidden>Pra deixar na tela do iPhone: toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.</p><button type="button" class="install-close" id="install-close" aria-label="Esconder a opção de instalar">✕</button></div></header>
 
 <section class="warn" aria-labelledby="aviso-titulo"><h2 id="aviso-titulo">Antes de sair testando tudo…</h2>
 <p><strong>Esta página é de relatos, não de recomendações.</strong> 507 cards são o que pessoas contaram nos comentários do reel: isso não prova que funciona nem que é seguro. Os 34 cards com selo <strong>FONTE OFICIAL</strong> vêm de fontes oficiais — ANVISA/Farmacopeia Brasileira, Ministério da Saúde, UFSM e Secretaria Municipal de Saúde de Jundiaí — com o link da fonte em cada card. Nem relato nem fonte oficial é promessa de cura.</p>
@@ -1702,5 +1726,51 @@ document.querySelectorAll('.copy-btn').forEach(function(b){
 });
 
 topo.addEventListener('click',function(){marcarNav('topo');rolarPara(0)});
+
+
+/* Site app: instalação.
+   Android/computador: o botão só aparece quando o navegador oferece
+   instalar (beforeinstallprompt) — sem manifest/service worker, como
+   aqui dentro, ele nunca aparece e nada muda.
+   iPhone/iPad no Safari: mostra a orientação curta.
+   Já instalado (tela cheia): não mostra nada. */
+(function(){
+  var linha=document.getElementById('install-row'),
+      botao=document.getElementById('install-btn'),
+      dica=document.getElementById('install-hint'),
+      fechar=document.getElementById('install-close'),
+      pedido=null;
+  if(!linha||!botao||!dica||!fechar)return;
+  var jaInstalado=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+  if(jaInstalado)return;
+  function esconder(){linha.hidden=true;botao.hidden=true;dica.hidden=true;pedido=null}
+  fechar.addEventListener('click',esconder);
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    pedido=e;
+    dica.hidden=true;
+    botao.hidden=false;
+    linha.hidden=false;
+  });
+  botao.addEventListener('click',function(){
+    if(!pedido)return;
+    var p=pedido;pedido=null;
+    /* Mostra a janelinha de instalação do navegador (não é diálogo da página).
+       O evento só pode ser usado uma vez: aceitando ou recusando, a linha some. */
+    var mostrarPedido=p.prompt.bind(p);
+    mostrarPedido();
+    if(p.userChoice)p.userChoice.then(esconder).catch(esconder);
+    else esconder();
+  });
+  window.addEventListener('appinstalled',esconder);
+  var ua=window.navigator.userAgent||'';
+  var iOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&window.navigator.maxTouchPoints>1);
+  var safari=/Safari/i.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+  if(iOS&&safari&&!pedido){
+    botao.hidden=true;
+    dica.hidden=false;
+    linha.hidden=false;
+  }
+})();
 
 </script></body></html>

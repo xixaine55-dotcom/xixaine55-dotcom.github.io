@@ -1,0 +1,19 @@
+{
+  "name": "Receitas dos comentários",
+  "short_name": "Receitas",
+  "description": "541 receitas caseiras relatadas nos comentários, por tema e finalidade. Página criada por Elislaine Almeida.",
+  "lang": "pt-BR",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f7f2e7",
+  "theme_color": "#123524",
+  "icons": [
+    {
+      "src": "icon-receitas.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
