@@ -34,7 +34,7 @@ nav div{cursor:pointer;padding:0 4px;flex:1}nav span{display:block;font-size:21p
 .chip{border:2px solid #dbe7f5;background:#fff;color:#12233d;border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;cursor:pointer}
 .chip.on{background:#0284c7;border-color:#0284c7;color:#fff}
 .fsec{font-weight:800;margin-top:18px;font-size:16px}
-#timer{position:fixed;right:14px;bottom:110px;background:#0b1e3a;color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 14px 34px #0b1e3a55;z-index:10;text-align:center}
+#timer{position:fixed;right:14px;bottom:calc(212px + env(safe-area-inset-bottom));background:#0b1e3a;color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 14px 34px #0b1e3a55;z-index:10;text-align:center}
 #timer b{font-size:30px;display:block;font-variant-numeric:tabular-nums}
 #timer button{border:0;background:#0284c7;color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;margin:6px 2px 0}
 .car-top{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 12px;font-weight:800}
@@ -42,7 +42,7 @@ nav div{cursor:pointer;padding:0 4px;flex:1}nav span{display:block;font-size:21p
 .car-bar i{display:block;height:100%;background:#0284c7;border-radius:99px}
 .car-dots{text-align:center;margin-top:12px;letter-spacing:5px;color:#b6c6da;font-size:13px}
 .car-dots b{color:#0284c7}
-.car-wrap{max-width:520px;margin:0 auto;padding-bottom:120px}
+.car-wrap{max-width:520px;margin:0 auto;padding-bottom:185px}
 .car-card{background:#fff;border-radius:24px;padding:16px;box-shadow:0 10px 30px #0b1e3a14;animation:entra .22s ease-out}
 .car-card h3{font-size:23px;line-height:1.2;margin:0}
 .car-card img{width:100%;height:auto;object-fit:contain;border-radius:16px;display:block}
@@ -52,7 +52,7 @@ nav div{cursor:pointer;padding:0 4px;flex:1}nav span{display:block;font-size:21p
 .car-tab input{width:100%;border:2px solid #dbe7f5;border-radius:12px;padding:11px;text-align:center;font-size:16px}
 .car-check{width:52px;height:46px;border:0;border-radius:12px;background:#e8eff7;font-size:20px;font-weight:900;color:#12233d}
 .car-check.feita{background:#16a34a;color:#fff}
-.car-navfix{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));background:#ffffffee;backdrop-filter:blur(8px);padding:12px 14px;display:flex;gap:10px;max-width:520px;margin:0 auto;z-index:9}
+.car-navfix{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));background:#ffffffee;backdrop-filter:blur(8px);padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px;max-width:520px;margin:0 auto;z-index:9}.car-navrow{display:flex;gap:10px}.car-navfix .car-cancel{flex:none;padding:10px 16px;font-size:15px;background:#fee2e2;color:#b91c1c}
 .car-navfix button{flex:1;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:900}
 .cred{text-align:center;color:#42597a;font-size:13px;letter-spacing:.4px;margin-top:30px}.oculto{display:none}
 .hist{display:flex;justify-content:space-between;background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 6px 22px #0b1e3a10}
@@ -100,7 +100,7 @@ html.escuro .ex p{color:#d7e6f5}
 html.escuro .linha small,html.escuro .cattx span,html.escuro .checkin p,html.escuro .stat small,html.escuro .med span,html.escuro .med small,html.escuro .trio small,html.escuro .dias,html.escuro .semana,html.escuro .peso-ajuda,html.escuro .imc-rotulos,html.escuro .car-tab th{color:#bcd6f5}
 html.escuro .pega{background:#164e73;color:#e0f2fe}
 html.escuro .car-bar,html.escuro .barra-peso{background:#1e3a5f}
-html.escuro .car-navfix{background:#0d1b30ee}
+html.escuro .car-navfix{background:#0d1b30ee}html.escuro .car-navfix .car-cancel{background:#451a1a;color:#fecaca}
 html.escuro .cred{color:#bcd6f5}
 html.escuro .linha-ajuste{border-bottom-color:#2a4568}
 html.escuro .ferramentas button{background:#0d1b30;border-color:#35557d;color:#f2f7fd}
@@ -266,14 +266,15 @@ function carrossel(){localStorage.setItem('ex-treino-aberto',JSON.stringify({L:c
  <button class="btn btn-claro" onclick="trocar('${c.g}','${c.nome.replace(/'/g,"\\'")}',true)">⇄ Trocar exercício</button></div>
  <div class="car-dots">${lista.map((_,i)=>i===carI?'<b>●</b>':'●').join('')}</div>
  <button class="btn btn-claro" onclick="${carBib?`abrirBiblioteca('${carBib}')`:carObj?`abrirCategoria('${escNome(carObj)}')`:`abrirFicha('${carL}')`}">Ver lista completa</button></div>
- <div class="car-navfix"><button class="btn-claro" ${carI===0?'disabled style="opacity:.4"':''} onclick="carI--;carrossel()">‹ Anterior</button>
- ${carI<lista.length-1?`<button class="btn-azul" style="color:#fff" onclick="carI++;carrossel()">Próximo ›</button>`:`<button class="btn-azul" style="color:#fff" onclick="concluirAtual()">✓ Concluir treino</button>`}</div>`;
+ <div class="car-navfix"><button class="car-cancel" onclick="cancelarTreino()">✕ Cancelar treino</button><div class="car-navrow"><button class="btn-claro" ${carI===0?'disabled style="opacity:.4"':''} onclick="carI--;carrossel()">‹ Anterior</button>
+ ${carI<lista.length-1?`<button class="btn-azul" style="color:#fff" onclick="carI++;carrossel()">Próximo ›</button>`:`<button class="btn-azul" style="color:#fff" onclick="concluirAtual()">✓ Concluir treino</button>`}</div></div>`;
  if(lista[carI+1])carregaImgs(lista[carI+1].g);if(lista[carI-1])carregaImgs(lista[carI-1].g);let x0=null;const el=document.getElementById('car-card');
  el.ontouchstart=e=>x0=e.touches[0].clientX;
  el.ontouchend=e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;
   if(dx<-60&&carI<lista.length-1){carI++;carrossel()}else if(dx>60&&carI>0){carI--;carrossel()}x0=null}}
 function abrirFicha(L){navAtiva('treino','ficha:'+L);const lista=(MINHA_FICHA[L]||[]).map(acha).filter(Boolean);
  tela.innerHTML=`<div class="azul"><small>TREINO ${L} · ${INFO_FICHA[L][1].toUpperCase()}</small><h2>${INFO_FICHA[L][0]}</h2><p>${lista.length} exercícios</p><button class="btn" onclick="iniciarTreino('${L}')">▶ Iniciar em carrossel</button></div>`+lista.map(cardEx).join('')+`<button class="btn btn-azul" onclick="concluir('${L}')">✓ Concluir treino</button>`}
+function cancelarTreino(){if(!confirm('Cancelar este treino?\n\nEle não será salvo no histórico nem no check-in, e as séries marcadas hoje neste treino serão desmarcadas. Os pesos (kg) continuam salvos.'))return;const lista=listaAtual(),hojeDia=diaLocal(new Date());localStorage.removeItem('ex-treino-aberto');lista.forEach(n=>{if(pesos[n])pesos[n].forEach(s=>{if(s&&s.feitaDia===hojeDia){s.feita=false;delete s.feitaDia}})});localStorage.setItem('ex-pesos',JSON.stringify(pesos));agendaSync();carL=null;carBib=null;carObj=null;carLista=null;carTitulo='';carI=0;treino()}
 function concluirAtual(){const lista=listaAtual();localStorage.removeItem('ex-treino-aberto');lista.forEach(n=>{if(pesos[n])pesos[n].forEach(s=>{if(s){s.feita=false;delete s.feitaDia}})});localStorage.setItem('ex-pesos',JSON.stringify(pesos));const _c=checkins();if(!_c.includes(diaLocal(hoje))){_c.push(diaLocal(hoje));localStorage.setItem('ex-checkin',JSON.stringify(_c))}const dia=diaLocal(hoje);
  if(carBib){const b=BIBLIOTECA.find(x=>x.id===carBib);if(b&&!hist.some(h=>h.dia===dia&&h.bib===carBib)){hist.unshift({dia,letra:'bib-'+carBib,bib:carBib,nome:b.nome});localStorage.setItem('ex-hist',JSON.stringify(hist))}agendaSync();navAtiva('inicio','concluido');tela.innerHTML=`<div class="azul" style="text-align:center;padding:34px 20px"><h2>Parabéns${nomeConta()?', '+nomeConta():''}!</h2><p>Biblioteca · ${b?b.nome:''} concluído</p><button class="btn" onclick="inicio()">Voltar ao início</button></div>`;return}
  if(carObj){if(!hist.some(h=>h.dia===dia&&h.obj===carObj)){hist.unshift({dia,letra:'obj-'+carObj,obj:carObj,nome:carObj});localStorage.setItem('ex-hist',JSON.stringify(hist))}agendaSync();navAtiva('inicio','concluido');tela.innerHTML=`<div class="azul" style="text-align:center;padding:34px 20px"><h2>Parabéns${nomeConta()?', '+nomeConta():''}!</h2><p>${carObj} concluído</p><button class="btn" onclick="inicio()">Voltar ao início</button></div>`;return}
