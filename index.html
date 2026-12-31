@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1e3a"><title>XGYM</title><script>try{if(localStorage.getItem('ex-tema')==='escuro')document.documentElement.classList.add('escuro');var _z=parseFloat(localStorage.getItem('ex-tamanho'));if(_z>=85&&_z<=130)document.documentElement.style.zoom=_z/100}catch(e){}</script>
-<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#f2f6fb;color:#12233d;padding-bottom:92px}
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{overscroll-behavior-y:none}body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#f2f6fb;color:#12233d;padding-bottom:92px}
 header{background:linear-gradient(180deg,#0b1e3a,#10294e);color:#fff;padding:22px 20px 26px;border-radius:0 0 26px 26px}
 header.compacto{padding:14px 20px}header.compacto .ola{display:none}
 .logo{font-weight:800;letter-spacing:1px;font-size:29px}.logo span{color:#38bdf8}
@@ -152,7 +152,9 @@ function garanteFicha(modo){let salva=null;try{salva=JSON.parse(localStorage.get
  else{INFO_FICHA=JSON.parse(JSON.stringify(FICHA_PADRAO_INFO));MINHA_FICHA=JSON.parse(JSON.stringify(FICHA_PADRAO));TIPO_FICHA='padrao'}
  gravaFicha();return TIPO_FICHA}
 function letraDeHoje(){const nomeDia=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][hoje.getDay()];const achada=Object.keys(INFO_FICHA).find(L=>String(INFO_FICHA[L][1]).startsWith(nomeDia));return achada||['F','A','B','C','D','E','F'][hoje.getDay()]}
-function nomeConta(){try{const c=JSON.parse(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta')||'{}');return c.nome?String(c.nome).split(' ')[0]:''}catch(e){return ''}}
+function contaSalva(){try{let c=JSON.parse(localStorage.getItem('ex-conta')||'null');if(!c||!c.nome){const s=JSON.parse(sessionStorage.getItem('ex-conta')||'null');if(s&&s.nome){c=s;localStorage.setItem('ex-conta',JSON.stringify(s))}}return c&&c.nome?c:null}catch(e){return null}}
+function atualizaCabecalhoConta(){const c=contaSalva();const n=document.getElementById('ola-nome'),a=document.getElementById('avatar');if(!n||!a)return;if(c){n.textContent='Olá, '+c.nome;a.textContent=String(c.nome)[0].toUpperCase()}else{n.textContent='Bem-vinda';a.textContent='?'}}
+function nomeConta(){const c=contaSalva();return c?String(c.nome).split(' ')[0]:''}
 const tela=document.getElementById('tela');
 const hoje=new Date();function diaLocal(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}const dias=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
 document.getElementById('dia-semana').textContent=dias[hoje.getDay()];
@@ -167,7 +169,8 @@ function restauraRolagem(chave){if(!chave)return;const y=Math.max(0,+rolagemSalv
 window.addEventListener('scroll',()=>{if(Date.now()<rolagemRestaurando)return;const agora=Date.now();if(agora-rolagemUltimoSave>=250)salvaRolagem();clearTimeout(rolagemTimer);rolagemTimer=setTimeout(salvaRolagem,120)},{passive:true});
 ['touchmove','wheel','keydown','focusin'].forEach(ev=>window.addEventListener(ev,()=>{rolagemToken++;rolagemRestaurando=0},{passive:true}));
 window.addEventListener('pointermove',e=>{if(e.buttons){rolagemToken++;rolagemRestaurando=0}},{passive:true});
-window.addEventListener('pagehide',salvaRolagem);
+function salvaEstado(){salvaRolagem();try{localStorage.setItem('ex-aba',abaAtual);if(telaAtual)localStorage.setItem('ex-tela',telaAtual)}catch(e){}}
+window.addEventListener('pagehide',salvaEstado);window.addEventListener('beforeunload',salvaEstado);
 function chaveCarrossel(){return 'carrossel:'+(carBib?'bib:'+carBib:carObj?'obj:'+carObj:'ficha:'+carL)+':'+carI}
 function navAtiva(a,chave){salvaRolagem();abaAtual=a;telaAtual=chave||a;try{localStorage.setItem('ex-aba',a);localStorage.setItem('ex-tela',telaAtual)}catch(e){}const topo=document.getElementById('topo');if(topo)topo.classList.toggle('compacto',a==='progresso');document.querySelectorAll('#nav div').forEach(d=>d.classList.toggle('ativo',d.dataset.aba===a));restauraRolagem(telaAtual)}
 function acha(nome){for(const g in D.dados){const c=D.dados[g].find(x=>x.nome===nome);if(c)return{g,...c}}return null}
@@ -219,7 +222,7 @@ function cardCheckin(){const c=new Set(checkins());const dia=diaLocal(hoje);cons
  return `<div class="checkin"><h3>Check-in de hoje</h3><p>Sequência: <b>${seq} ${seq===1?'dia':'dias'}</b></p><div class="dias">${dias}</div>${c.has(dia)?'<button class="btn btn-claro" disabled>Check-in feito hoje ✓</button>':'<button class="btn btn-azul" style="color:#fff" onclick="fazerCheckin()">✓ Fazer check-in</button>'}</div>`}
 function objetivoHTML(origem){origem=origem==='inicio'?'inicio':'grupos';return `<div class="sec">Treinos por objetivo</div><div class="chiprow">${['Corpo inteiro','Academia','HIIT e cardio','Força','Yoga','Alongamento','Halteres','Glúteos em foco','Abdômen e core','Sem equipamento','Descanso ativo','Superiores completos'].map(ch=>'<button class="chip" onclick="chipCat(\''+ch+'\',\''+origem+'\')">'+ch+'</button>').join('')}</div><div class="catgrid">${CATS.map((c,i)=>`<div class="catcard" onclick="abrirCategoria('${c}','${origem}')"><img loading="lazy" decoding="async" data-g="categorias" data-n="${i}" alt="${c}"><div class="cattx"><b>${c}</b><span>${catsub(c)}</span></div></div>`).join('')}</div>`}
 function bibListaHTML(){return `<div class="sec">Treinos prontos</div><div class="card"><p style="margin:0 0 6px;color:#42597a">Treinos prontos com foto de execução de cada exercício. Toque em um pra ver e começar no carrossel.</p>`+BIBLIOTECA.map(b=>{const c0=acha(b.ex[0][0]);return `<div class="bib" onclick="abrirBiblioteca('${b.id}')">${c0?`<img class="bib-capa" loading="lazy" decoding="async" data-g="${c0.g}" data-n="${c0.nome}" alt="${b.nome} — ${c0.nome}">`:''}<div class="bib-txt"><b>${b.nome}</b><small>${b.resumo}</small><small>${b.tempo} · ${b.ex.length} exercícios · ${b.local}</small></div><div class="bib-seta">›</div></div>`}).join('')+'</div>'}
-function inicio(){navAtiva('inicio','inicio');const conta=JSON.parse(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta')||'{}');if(conta.nome){document.getElementById('ola-nome').textContent='Olá, '+conta.nome;document.getElementById('avatar').textContent=conta.nome[0].toUpperCase()}letraHoje=letraDeHoje();const L=letraHoje;const feitos=new Set(hist.map(h=>h.dia));
+function inicio(){navAtiva('inicio','inicio');atualizaCabecalhoConta();letraHoje=letraDeHoje();const L=letraHoje;const feitos=new Set(hist.map(h=>h.dia));
  const semana=['SEG','TER','QUA','QUI','SEX','SÁB'].map((d,i)=>{const dt=new Date(hoje);dt.setDate(hoje.getDate()-((hoje.getDay()+6)%7)+i);const ok=feitos.has(diaLocal(dt));return `<div class="${ok?'ok':''}">${d}<i>${ok?'✓':dt.getDate()}</i></div>`}).join('');
  tela.innerHTML=(hoje.getDay()===0?`<div class="azul"><small>DOMINGO</small><h2>Descanso</h2><p>Hoje não tem treino. Amanhã é Treino A.</p><button class="btn" onclick="treino()">Ver minha ficha</button></div>`:`<div class="azul"><small>TREINO ${L} · HOJE</small><h2>${INFO_FICHA[L][0]}</h2><p>${MINHA_FICHA[L].length} exercícios · cerca de 1h</p><button class="btn" onclick="iniciarTreino('${L}')">Começar treino</button></div>`)
  +`${cardCheckin()}<div class="sec">Sua semana</div><div class="card"><div class="semana">${semana}</div></div>
@@ -550,7 +553,7 @@ function iniciarSync(){if(!window.google?.accounts?.oauth2){syncStatus='Salvo no
  try{const tc=google.accounts.oauth2.initTokenClient({client_id:'293731085772-3c69nkv025j42bh3q3cshepv9kfk4v1i.apps.googleusercontent.com',scope:'https://www.googleapis.com/auth/drive.appdata',
  callback:r=>{if(r&&r.access_token){syncToken=r.access_token;baixaEMescla()}else syncStatus='Salvo no celular'},
  error_callback:()=>{syncStatus='Salvo no celular'}});tc.requestAccessToken({prompt:'consent'})}catch(e){syncStatus='Salvo no celular'}}
-function salvaConta(nome,email,modo){garanteFicha(modo);const lembrar=document.getElementById('lg-lembrar')?.checked!==false;const loja=lembrar?localStorage:sessionStorage;loja.setItem('ex-conta',JSON.stringify({nome,email}));inicio();if(viaGoogle)iniciarSync()}
+function salvaConta(nome,email,modo){garanteFicha(modo);localStorage.setItem('ex-conta',JSON.stringify({nome,email}));try{sessionStorage.removeItem('ex-conta')}catch(e){}atualizaCabecalhoConta();inicio();if(viaGoogle)iniciarSync()}
 function entrarGmail(){if(!window.google?.accounts?.id){document.getElementById('lg-erro').textContent='Google ainda carregando, toca de novo.';return}
  google.accounts.id.initialize({client_id:'293731085772-3c69nkv025j42bh3q3cshepv9kfk4v1i.apps.googleusercontent.com',callback:r=>{try{const u=JSON.parse(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));viaGoogle=true;salvaConta(u.name||u.email.split('@')[0],u.email)}catch(e){document.getElementById('lg-erro').textContent='Não consegui entrar com o Google.'}}});
  google.accounts.id.prompt()}
@@ -565,12 +568,13 @@ function carregaImgs(g){if(window['IMG_'+g])return Promise.resolve();if(IMG_CARR
  IMG_CARREGADOS[g]=new Promise(res=>{const s=document.createElement('script');s.src='img/'+g+'.js';s.onload=res;s.onerror=()=>{delete IMG_CARREGADOS[g];res()};document.head.appendChild(s)});return IMG_CARREGADOS[g]}
 function hidrataImgs(){document.querySelectorAll('img[data-g]:not([src])').forEach(async im=>{const g=im.dataset.g;await carregaImgs(g);const banco=window['IMG_'+g];if(banco&&banco[im.dataset.n])im.src=banco[im.dataset.n]})}
 new MutationObserver(()=>hidrataImgs()).observe(document.getElementById('tela'),{childList:true,subtree:true});
-if(localStorage.getItem('ex-conta')||sessionStorage.getItem('ex-conta'))try{garanteFicha();const aberto=JSON.parse(localStorage.getItem('ex-treino-aberto')||'null');if(aberto&&aberto.dia===diaLocal(new Date())&&(aberto.bib?BIBLIOTECA.some(b=>b.id===aberto.bib):aberto.obj?true:MINHA_FICHA[aberto.L])){carL=aberto.L||null;carBib=aberto.bib||null;carObj=aberto.obj||null;carLista=Array.isArray(aberto.lista)&&aberto.lista.length?aberto.lista:(carBib?BIBLIOTECA.find(b=>b.id===carBib).ex.map(e=>e[0]):carObj?listaObjetivo(carObj):[...MINHA_FICHA[carL]]);carTitulo=aberto.titulo||(carBib?'Biblioteca · '+BIBLIOTECA.find(b=>b.id===carBib).nome:carObj?carObj:'Treino '+carL+' · '+INFO_FICHA[carL][0]);carI=Math.min(aberto.i||0,carLista.length-1);carrossel();try{history.replaceState({aba:'treino'},'','#treino');history.pushState({aba:'treino'},'','#treino')}catch(e){}}else restauraAba()}catch(e){restauraAba()}else{telaLogin();if(location.search.includes('gmail=1')){document.getElementById('lg-email').focus();document.getElementById('lg-erro').textContent='Confirma seu Gmail aqui e toca em Criar conta.'}}
+if(contaSalva())try{atualizaCabecalhoConta();garanteFicha();const aberto=JSON.parse(localStorage.getItem('ex-treino-aberto')||'null');if(aberto&&aberto.dia===diaLocal(new Date())&&(aberto.bib?BIBLIOTECA.some(b=>b.id===aberto.bib):aberto.obj?true:MINHA_FICHA[aberto.L])){carL=aberto.L||null;carBib=aberto.bib||null;carObj=aberto.obj||null;carLista=Array.isArray(aberto.lista)&&aberto.lista.length?aberto.lista:(carBib?BIBLIOTECA.find(b=>b.id===carBib).ex.map(e=>e[0]):carObj?listaObjetivo(carObj):[...MINHA_FICHA[carL]]);carTitulo=aberto.titulo||(carBib?'Biblioteca · '+BIBLIOTECA.find(b=>b.id===carBib).nome:carObj?carObj:'Treino '+carL+' · '+INFO_FICHA[carL][0]);carI=Math.min(aberto.i||0,carLista.length-1);carrossel();try{history.replaceState({aba:'treino'},'','#treino');history.pushState({aba:'treino'},'','#treino')}catch(e){}}else restauraAba()}catch(e){restauraAba()}else{telaLogin();if(location.search.includes('gmail=1')){document.getElementById('lg-email').focus();document.getElementById('lg-erro').textContent='Confirma seu Gmail aqui e toca em Criar conta.'}}
 </script><script>
 if('serviceWorker' in navigator){
   let recarregando=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
-    if(recarregando)return;recarregando=true;location.reload();
+    if(recarregando)return;let pediu=false;try{pediu=sessionStorage.getItem('ex-atualizando')==='1';sessionStorage.removeItem('ex-atualizando')}catch(e){}
+    if(!pediu)return;recarregando=true;location.reload();
   });
   function avisoNovaVersao(worker){
     if(document.getElementById('aviso-versao'))return;
@@ -579,7 +583,7 @@ if('serviceWorker' in navigator){
     d.innerHTML='<span style="flex:1">Nova versão disponível</span>';
     const b=document.createElement('button');b.textContent='Atualizar';
     b.style.cssText='background:#0284c7;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:800';
-    b.onclick=()=>{b.textContent='Atualizando…';worker.postMessage('SKIP_WAITING')};
+    b.onclick=()=>{b.textContent='Atualizando…';try{sessionStorage.setItem('ex-atualizando','1')}catch(e){}try{const t=document.getElementById('tela');if(window.salvaEstado)salvaEstado()}catch(e){}worker.postMessage('SKIP_WAITING')};
     const x=document.createElement('button');x.textContent='Depois';x.setAttribute('aria-label','Depois');
     x.style.cssText='background:transparent;color:#bcd6f5;border:0;font-size:15px;font-weight:700;padding:12px 4px';
     x.onclick=()=>d.remove();

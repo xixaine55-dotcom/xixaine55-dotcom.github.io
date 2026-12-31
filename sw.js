@@ -35,10 +35,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  const isPage = url.pathname === '/' || url.pathname === '/index.html';
-  // Outras pastas do mesmo site (ex.: /receitas/, /acheipromoxi/) nao sao do XGYM:
-  // nao intercepta, senao a copia offline do XGYM e sobrescrita pela outra pagina.
-  if (!isPage && request.mode === 'navigate') return;
+  const isPage = request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
   if (isPage) {
     // Abre na hora com a copia salva e atualiza em segundo plano.
     event.respondWith((async () => {
