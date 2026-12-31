@@ -223,7 +223,6 @@ function inicio(){navAtiva('inicio','inicio');const conta=JSON.parse(localStorag
  const semana=['SEG','TER','QUA','QUI','SEX','SÁB'].map((d,i)=>{const dt=new Date(hoje);dt.setDate(hoje.getDate()-((hoje.getDay()+6)%7)+i);const ok=feitos.has(diaLocal(dt));return `<div class="${ok?'ok':''}">${d}<i>${ok?'✓':dt.getDate()}</i></div>`}).join('');
  tela.innerHTML=(hoje.getDay()===0?`<div class="azul"><small>DOMINGO</small><h2>Descanso</h2><p>Hoje não tem treino. Amanhã é Treino A.</p><button class="btn" onclick="treino()">Ver minha ficha</button></div>`:`<div class="azul"><small>TREINO ${L} · HOJE</small><h2>${INFO_FICHA[L][0]}</h2><p>${MINHA_FICHA[L].length} exercícios · cerca de 1h</p><button class="btn" onclick="iniciarTreino('${L}')">Começar treino</button></div>`)
  +`${cardCheckin()}<div class="sec">Sua semana</div><div class="card"><div class="semana">${semana}</div></div>
- <button class="btn btn-azul" style="color:#fff;margin-top:18px" onclick="grupos('prontos')">🏋️ Treinos prontos</button>
  ${objetivoHTML('inicio')}
  <div class="sec">Banco de exercícios</div><div class="grid">${D.grupos.slice(0,4).map(([g,n])=>`<div class="gcard" onclick="abrirGrupo('${g}')"><b>${n}</b><span>${D.dados[g].length} exercícios</span></div>`).join('')}</div>
  <div class="card">💧 <b>Beba água e descanse sempre</b><br><span style="color:#5b7290">Água durante o treino e descanso entre as séries fazem parte do resultado.</span></div>
